@@ -1,0 +1,51 @@
+project_id = "minglevipe"
+
+[api]
+port = 54321
+schemas = ["public"]
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+port = 54323
+
+[local_smtp]
+enabled = true
+port = 54324
+smtp_port = 54325
+
+[analytics]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3000"
+
+[auth.email]
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 600
+max_frequency = "1s"
+
+[auth.rate_limit]
+email_sent = 100
+
+# Yeni üyeye "confirmation", kayıtlı üyeye "magic_link" gider; ikisi de aynı kod e-postasıdır.
+[auth.email.template.confirmation]
+subject = "Minglevipe giriş kodun"
+content_path = "./supabase/templates/code.html"
+
+[auth.email.template.magic_link]
+subject = "Minglevipe giriş kodun"
+content_path = "./supabase/templates/code.html"
+
+# Şimdilik kullanılmıyor; ihtiyaç olunca aç (sohbet: realtime, fotoğraf: storage, bildirim: edge_runtime).
+[realtime]
+enabled = true
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false

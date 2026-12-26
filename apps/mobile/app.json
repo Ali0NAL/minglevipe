@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Minglevipe",
+    "slug": "minglevipe",
+    "scheme": "minglevipe",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 160,
+          "backgroundColor": "#4553D8",
+          "dark": {
+            "image": "./assets/splash.png",
+            "backgroundColor": "#5865E8"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon-foreground.png",
+          "color": "#4553D8"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "icon": "./assets/icon.png",
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-foreground.png",
+        "monochromeImage": "./assets/icon-foreground.png",
+        "backgroundColor": "#4553D8"
+      }
+    }
+  }
+}

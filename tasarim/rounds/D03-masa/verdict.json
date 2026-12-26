@@ -1,0 +1,23 @@
+{
+  "scores": [
+    3,
+    1,
+    4,
+    3,
+    3,
+    2,
+    2,
+    3,
+    4,
+    4
+  ],
+  "floor": 0,
+  "floor_reason": "",
+  "fit": true,
+  "first_glance": "A friendly table seen from above, with chairs as places: a clear, designed idea in a cheerful rounded style that is somewhat familiar.",
+  "must_fix": [
+    "Landing page headlines ('tek linkte.', 'Masayı sen kur'): letters touch because tracking is too tight; loosen it",
+    "Landing page, 'Yer kalmadı': the first waiting chair almost touches the table's right-hand chair, so it reads as seated; add distance",
+    "Invite and landing buttons: the bars under Geliyorum, Belki and Gelemem stick out past the field and text margin and look like stray underlines; align or redraw them"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "scores": [
+    4,
+    1,
+    1,
+    2,
+    3,
+    3,
+    1,
+    4,
+    3,
+    4
+  ],
+  "floor": 0,
+  "floor_reason": "",
+  "fit": true,
+  "first_glance": "The vague sentence becomes an exact one: a sharp, language-led idea with good type, on a fairly common blue, yellow and white base.",
+  "must_fix": [
+    "Invite, plan list and landing hero: the y in 'Kadıköy' runs into its same-colour underline and makes a blot; break or lower the line",
+    "Landing page and plan list: wavy underlines are cut off abruptly at the right end; finish the wave cleanly",
+    "Invite and plan list: blue underlined date and place use the same style as the 'Takvime ekle' link; make facts and links distinguishable",
+    "Landing page reply sample: answers are plain words with a circle, while the invite uses filled and white buttons; show the same control"
+  ]
+}

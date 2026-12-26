@@ -1,0 +1,24 @@
+{
+  "scores": [
+    3,
+    0,
+    2,
+    2,
+    3,
+    3,
+    2,
+    5,
+    3,
+    4
+  ],
+  "floor": 0,
+  "floor_reason": "",
+  "fit": true,
+  "first_glance": "Giant slab numerals make the date the picture: confident and clearly designed, with ordinary pill-button interface parts attached.",
+  "must_fix": [
+    "Invite, date area: the 9 sits tight between the title and 'Ocak Cumartesi', and the 8 and 10 crowd its sides; add space",
+    "Invite and plan list: the day is detached from its month ('9' then 'Ocak Cumartesi', '7' then 'Şubat Pazar'); tie them together so the date reads as one",
+    "Landing page, middle section: 10 is a voting deadline but is drawn like the event days 9 and 23; distinguish it",
+    "Landing page hero: the 17 runs past the right margin set by its caption and the login link; align it"
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minglevipe</title>
+<style>
+@font-face{font-family:'Sofia XC';font-weight:1 1000;font-display:block;src:url(sofia-sans-extra-condensed-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Sofia XC';font-weight:1 1000;font-display:block;src:url(sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:'Sofia';font-weight:1 1000;font-display:block;src:url(sofia-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Sofia';font-weight:1 1000;font-display:block;src:url(sofia-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+*{box-sizing:border-box}html,body{margin:0}body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}button,input{font:inherit;color:inherit;margin:0;border:0;background:none;border-radius:0;-webkit-appearance:none;appearance:none}button{cursor:pointer}a{color:inherit}svg{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+:root{--zemin:#F6CDD6;--alan:#4553D8;--metin:#17194D;--sonuk:#5C3A55;--eylem:#4553D8;--eylem-ustu:#fff;--cizgi:#C98FA0}
+body{font:450 16px/1.45 Sofia,sans-serif;color:var(--metin);background:var(--zemin)}
+.d,h1,h2,h3{font-family:'Sofia XC',sans-serif;font-weight:800;line-height:.9;letter-spacing:-.005em}
+.logo{display:inline-flex;align-items:center;gap:.36em;font-family:'Sofia XC';font-weight:800;line-height:1;letter-spacing:.005em;text-decoration:none}
+.comb text{font-family:'Sofia XC';font-weight:600}.comb .st0{font-weight:800}
+:focus-visible{outline:3px solid #17194D;outline-offset:3px}
+
+body{font-size:20px;min-width:1100px}main{width:1440px;margin:0 auto}.comb{display:block;margin-top:-1px}
+.sheet{background:#4553D8;color:#fff;padding:36px 60px 34px}.top{display:flex;justify-content:space-between;align-items:center}
+.in{display:inline-flex;align-items:center;height:48px;font:800 28px/1 'Sofia XC';text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font-size:186px;line-height:.82;letter-spacing:-.015em;margin:64px 0 0 -7px}
+.cta{display:flex;align-items:center;justify-content:space-between;margin-top:62px}.cta p{font-size:25px;line-height:1.35;width:600px}
+.mk{display:flex;align-items:center;justify-content:center;width:360px;height:96px;background:#fff;color:#17194D;font:800 50px/1 'Sofia XC';padding-bottom:6px;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 95%,0 100%)}
+.hero2{position:relative}.void{position:absolute;left:60px;top:116px;width:820px}h2{font-size:92px;line-height:.88;letter-spacing:-.01em}.void p{font-size:24px;margin-top:22px;width:700px;text-wrap:balance}
+.kocan{position:relative;height:540px;margin-top:60px}.kt{position:absolute;left:940px;top:70px;width:430px}.kt h2{font-size:72px}.kt p{margin-top:22px}
+.front,.back{position:absolute;width:820px;height:232px}.front{left:60px;top:70px;color:#fff;transform:rotate(-2.200deg)}.front div{position:absolute;background:#4553D8;left:60px;top:38px}.front p{font-size:25px;line-height:1.3}.front .a{font-size:100px;line-height:.85;margin-bottom:16px}
+.back{left:-14px;top:268px;width:800px;background:#fff;transform:rotate(1.600deg);display:flex;align-items:flex-end;padding:0 0 38px 90px;clip-path:polygon(0 0,100% 0,99.200% 100%,0 98%)}.back p{font-size:60px}
+.oy{background:#fff;padding:110px 60px 100px;display:grid;grid-template-columns:400px 1fr;gap:60px}.oy h2{font-size:92px}.oy p{margin-top:26px}.ex b{display:block;font-size:40px;margin-bottom:4px}
+.oy ol{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start;gap:0}.oy li{display:flex;flex-direction:column}.vd{font-size:64px}.vg{font-size:22px;margin:4px 0 22px}.vn{font-size:52px;margin-top:16px}
+.dolu{background:#4553D8;color:#fff;padding:100px 60px 50px}.in2{display:flex;justify-content:space-between;align-items:flex-end}.in2 h2{font-size:138px;line-height:.84}.in2 p{width:380px;font-size:22px;margin-bottom:10px}
+.son{position:relative;padding-bottom:110px;display:block}.yed{display:flex;gap:70px;padding:56px 60px 0}.yed li{display:flex;gap:22px;align-items:center;font-size:20px;line-height:1.35}.yed span{font-size:120px;line-height:.75;color:#4553D8}
+.son .mk{position:absolute;right:60px;top:122px;background:#4553D8;color:#fff}
+footer{display:flex;justify-content:space-between;align-items:center;margin:0 60px;padding:26px 0 40px;border-top:3px solid #17194D}footer a{display:inline-flex;align-items:center;height:44px;margin-left:36px;font-size:18px;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<header class="sheet">
+ <div class="top"><span class="logo" style="font-size:38px"><svg width="34" height="34" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 0H28V27L20 28V8.500H18V18.200L15.900 17.100 14 18.900 12 17.300 10 18.600V8.500H8V27.200L0 28Z"/></svg><span>Minglevipe</span></span><nav><a class="in" href="#">Giriş yap</a></nav></div>
+ <h1>Linki gruba at,<br>kim geliyor belli olsun.</h1>
+ <div class="cta"><p>Minglevipe, “bir ara buluşalım”ı günü, yeri ve gelenleri belli bir plana çevirir.</p><a class="mk" href="#">Etkinlik oluştur</a></div>
+</header>
+<section class="hero2">
+ <svg class="comb" width="1440" height="350" viewBox="0 0 1440 350" aria-hidden="true"><path d="M0.0 0H100.4L100.4 29.6L83.6 28.8L66.9 26.9L50.2 34.1L33.5 35.2L16.7 32.9L0.0 33.8Z" fill="#4553D8"/><path d="M105.4 0H203.2L203.2 39.8L186.9 39.7L170.6 31.6L154.3 37.1L138.0 28.6L121.7 26.1L105.4 21.6Z" fill="#4553D8"/><path d="M208.2 0H306.1L306.1 66.5L289.8 64.8L273.5 59.6L257.1 64.0L240.8 67.0L224.5 64.0L208.2 74.3Z" fill="#4553D8"/><path d="M311.1 0H408.9L408.9 48.0L392.6 38.8L376.3 45.8L360.0 39.0L343.7 38.4L327.4 34.4L311.1 34.2Z" fill="#4553D8"/><path d="M413.9 0H511.8L511.8 42.6L495.5 33.5L479.2 37.2L462.9 28.7L446.5 34.7L430.2 31.6L413.9 27.8Z" fill="#4553D8"/><path d="M516.8 0H614.6L614.6 57.4L598.3 51.1L582.0 55.4L565.7 59.6L549.4 53.2L533.1 61.4L516.8 61.5Z" fill="#4553D8"/><path d="M619.6 0H717.5L717.5 42.7L701.2 41.3L684.9 47.3L668.6 40.0L652.3 35.4L636.0 35.4L619.6 41.6Z" fill="#4553D8"/><path d="M722.5 0H820.4L820.4 65.7L804.0 66.3L787.7 68.4L771.4 62.7L755.1 66.9L738.8 66.3L722.5 67.0Z" fill="#4553D8"/><path d="M825.4 0H923.2L919.6 348.1L821.7 340.9Z" fill="#4553D8"/><path d="M928.2 0H1026.1L1026.1 64.3L1009.8 65.3L993.5 57.1L977.1 55.4L960.8 62.8L944.5 53.8L928.2 55.8Z" fill="#4553D8"/><path d="M1031.1 0H1128.9L1123.8 348.3L1026.0 355.5Z" fill="#4553D8"/><path d="M1133.9 0H1231.8L1231.8 38.9L1215.5 37.3L1199.2 42.9L1182.9 41.0L1166.5 42.1L1150.2 43.1L1133.9 52.4Z" fill="#4553D8"/><path d="M1236.8 0H1334.6L1329.9 348.3L1232.0 341.1Z" fill="#4553D8"/><path d="M1339.6 0H1440.0L1440.0 60.4L1423.3 51.8L1406.5 53.9L1389.8 54.2L1373.1 55.5L1356.4 52.7L1339.6 51.6Z" fill="#4553D8"/><text transform="translate(878.3 40) rotate(90)" font-size="52" fill="#fff" class="st0">Halı saha maçı</text><text transform="translate(847.3 41) rotate(90)" font-size="25" fill="#fff">9 Ocak Cumartesi 20:00, Kadıköy</text><text transform="translate(1084.0 40) rotate(90)" font-size="52" fill="#fff" class="st0">Halı saha maçı</text><text transform="translate(1053.0 41) rotate(90)" font-size="25" fill="#fff">9 Ocak Cumartesi 20:00, Kadıköy</text><text transform="translate(1289.7 40) rotate(90)" font-size="52" fill="#fff" class="st0">Halı saha maçı</text><text transform="translate(1258.7 41) rotate(90)" font-size="25" fill="#fff">9 Ocak Cumartesi 20:00, Kadıköy</text></svg>
+ <div class="void"><h2>11 kişi yerini aldı,<br>3 yer kaldı.</h2><p>Davet edilen linke dokunur, adını yazar, “Geliyorum” der. Üye olmaz, uygulama indirmez.</p></div>
+</section>
+<section class="kocan">
+ <div class="back"><p class="d">Açık adres bu yüzde yazar.</p></div>
+ <div class="front"><svg width="820" height="232" viewBox="0 0 860 232" preserveAspectRatio="none" aria-hidden="true"><path d="M860 4 853 227L4.2 232.0L1.9 214.2L7.1 196.3L2.8 178.5L1.2 160.6L7.2 142.8L16.5 124.9L14.4 107.1L13.8 89.2L4.0 71.4L9.7 53.5L5.0 35.7L3.1 17.8L1.9 0.0Z" fill="#4553D8"/></svg><div><p class="d a">Deniz geliyor</p><p>Halı saha maçı<br>9 Ocak Cumartesi 20:00, Kadıköy</p></div></div>
+ <div class="kt"><h2>Açık adresi yalnızca gelenler görür</h2><p>Linki açan herkes semti görür: Kadıköy. Sokak ve kapı numarası “Geliyorum” diyene açılır.</p></div>
+</section>
+<section class="oy">
+ <div><h2>Gün belli değilse grup oylar</h2><p>Birkaç gün önerirsin, herkes uyanlara oy verir. Süre dolunca oylama kendiliğinden kapanır ve en çok oy alan gün kesinleşir.</p><p class="ex"><b class="d">Sinema gecesi</b>Oylama 10 Ocak’ta bitiyor.</p></div>
+ <ol><li><span class="d vd">15 Ocak</span><span class="vg">Cuma</span><svg width="225" height="260" viewBox="0 0 225 260" aria-hidden="true" style="overflow:visible"><path d="M0.0 10.2L5.4 17.1L10.8 15.8L16.2 21.6L21.6 25.5L27.0 5.6L29.0 258.7L2.0 255.3Z" fill="#4553D8"/><path d="M33.0 22.5L38.4 0.7L43.8 13.4L49.2 21.3L54.6 7.2L60.0 27.7L62.0 256.6L35.0 257.4Z" fill="#4553D8"/><path d="M66.0 35.1L71.4 46.5L76.8 30.5L82.2 25.7L87.6 31.6L93.0 20.4L90.3 253.9L63.3 260.1Z" fill="#4553D8"/><path d="M99.0 11.5L104.4 11.4L109.8 11.1L115.2 18.0L120.6 13.1L126.0 5.4L125.6 257.0L98.6 257.0Z" fill="#4553D8"/></svg><span class="d vn">4 oy</span></li><li><span class="d vd">16 Ocak</span><span class="vg">Cumartesi</span><svg width="225" height="260" viewBox="0 0 225 260" aria-hidden="true" style="overflow:visible"><path d="M0.0 23.1L5.4 44.7L10.8 41.8L16.2 39.9L21.6 29.6L27.0 38.1L29.6 254.1L2.6 259.9Z" fill="#4553D8"/><path d="M33.0 25.5L38.4 24.4L43.8 33.9L49.2 41.7L54.6 40.4L60.0 28.8L60.5 254.8L33.5 259.2Z" fill="#4553D8"/><path d="M66.0 10.4L71.4 23.0L76.8 18.8L82.2 20.5L87.6 35.2L93.0 24.7L91.7 254.0L64.7 260.0Z" fill="#4553D8"/><path d="M99.0 21.5L104.4 16.1L109.8 26.8L115.2 40.8L120.6 31.5L126.0 17.4L124.5 253.9L97.5 260.1Z" fill="#4553D8"/><path d="M132.0 45.4L137.4 41.3L142.8 42.0L148.2 29.5L153.6 47.5L159.0 47.0L160.7 258.5L133.7 255.5Z" fill="#4553D8"/><path d="M165.0 16.7L170.4 18.7L175.8 17.6L181.2 30.0L186.6 17.9L192.0 27.4L193.5 258.4L166.5 255.6Z" fill="#4553D8"/><path d="M198.0 20.9L203.4 24.0L208.8 34.1L214.2 28.4L219.6 21.6L225.0 14.0L227.2 259.6L200.2 254.4Z" fill="#4553D8"/></svg><span class="d vn">7 oy</span></li><li><span class="d vd">17 Ocak</span><span class="vg">Pazar</span><svg width="225" height="260" viewBox="0 0 225 260" aria-hidden="true" style="overflow:visible"><path d="M0.0 9.6L5.4 7.0L10.8 16.6L16.2 31.5L21.6 28.1L27.0 27.1L24.7 256.3L-2.3 257.7Z" fill="#4553D8"/><path d="M33.0 9.8L38.4 7.9L43.8 11.0L49.2 31.4L54.6 28.6L60.0 28.0L60.2 255.6L33.2 258.4Z" fill="#4553D8"/></svg><span class="d vn">2 oy</span></li></ol>
+</section>
+<section class="dolu">
+ <div class="in2"><h2>Yer kalmadıysa<br>yedek listeye girersin</h2><p>Biri vazgeçince sıradaki yedek kendiliğinden “geliyor” olur ve haber alır.</p></div>
+</section>
+<section class="son">
+ <svg class="comb" width="1440" height="70" viewBox="0 0 1440 70" aria-hidden="true"><path d="M0.0 0H100.4L100.4 22.8L83.6 30.5L66.9 26.5L50.2 30.1L33.5 39.6L16.7 33.8L0.0 40.2Z" fill="#4553D8"/><path d="M105.4 0H203.2L203.2 42.0L186.9 38.8L170.6 44.9L154.3 37.4L138.0 38.6L121.7 36.3L105.4 38.5Z" fill="#4553D8"/><path d="M208.2 0H306.1L306.1 32.9L289.8 32.1L273.5 35.3L257.1 44.3L240.8 37.0L224.5 44.2L208.2 43.6Z" fill="#4553D8"/><path d="M311.1 0H408.9L408.9 53.2L392.6 50.5L376.3 51.3L360.0 53.1L343.7 49.2L327.4 44.1L311.1 42.7Z" fill="#4553D8"/><path d="M413.9 0H511.8L511.8 57.1L495.5 64.5L479.2 60.8L462.9 62.2L446.5 63.7L430.2 57.7L413.9 58.4Z" fill="#4553D8"/><path d="M516.8 0H614.6L614.6 64.8L598.3 56.6L582.0 60.9L565.7 59.4L549.4 60.2L533.1 57.5L516.8 52.5Z" fill="#4553D8"/><path d="M619.6 0H717.5L717.5 36.4L701.2 34.7L684.9 28.8L668.6 35.5L652.3 30.0L636.0 30.4L619.6 24.1Z" fill="#4553D8"/><path d="M722.5 0H820.4L820.4 38.2L804.0 35.3L787.7 34.7L771.4 32.1L755.1 34.4L738.8 32.8L722.5 23.6Z" fill="#4553D8"/><path d="M825.4 0H923.2L923.2 45.1L906.9 46.7L890.6 37.6L874.3 41.7L858.0 35.6L841.7 31.3L825.4 37.2Z" fill="#4553D8"/><path d="M928.2 0H1026.1L1026.1 40.7L1009.8 37.3L993.5 37.6L977.1 36.5L960.8 34.7L944.5 34.9L928.2 30.5Z" fill="#4553D8"/><path d="M1031.1 0H1128.9L1128.9 29.2L1112.6 31.5L1096.3 28.1L1080.0 30.7L1063.7 25.8L1047.4 26.0L1031.1 26.8Z" fill="#4553D8"/><path d="M1133.9 0H1231.8L1231.8 29.3L1215.5 29.6L1199.2 29.3L1182.9 28.8L1166.5 22.8L1150.2 26.7L1133.9 15.1Z" fill="#4553D8"/><path d="M1236.8 0H1334.6L1334.6 63.3L1318.3 53.7L1302.0 61.6L1285.7 58.3L1269.4 59.3L1253.1 54.0L1236.8 48.7Z" fill="#4553D8"/><path d="M1339.6 0H1440.0L1440.0 57.5L1423.3 62.4L1406.5 61.1L1389.8 60.6L1373.1 57.2L1356.4 56.6L1339.6 60.9Z" fill="#4553D8"/></svg>
+ <ol class="yed"><li><span class="d">1</span><p>Sıradaki yedek.<br>İlk boşalan yer onun.</p></li><li><span class="d">2</span><p>Elif, Efe’nin doğum günü için<br>ikinci sırada bekliyor.</p></li></ol>
+ <a class="mk" href="#">Etkinlik oluştur</a>
+</section>
+<footer><span class="logo" style="font-size:30px"><svg width="26" height="26" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 0H28V27L20 28V8.500H18V18.200L15.900 17.100 14 18.900 12 17.300 10 18.600V8.500H8V27.200L0 28Z"/></svg><span>Minglevipe</span></span><p><a href="#">Gizlilik</a><a href="#">Koşullar</a></p></footer>
+</main>
+</body>
+</html>

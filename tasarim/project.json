@@ -1,0 +1,12 @@
+{
+  "title": "Minglevipe",
+  "limit": 30,
+  "target": 3,
+  "design_skill": "frontend-design",
+  "min_text": 12,
+  "screens": [
+    { "id": "davet", "label": "Davet sayfası (telefon tarayıcısı)", "width": 390, "height": "auto", "scale": 2 },
+    { "id": "planlarim", "label": "Planlarım (mobil uygulama)", "width": 390, "height": 844, "scale": 2 },
+    { "id": "tanitim", "label": "Tanıtım sayfası (masaüstü)", "width": 1440, "height": "auto", "scale": 1 }
+  ]
+}

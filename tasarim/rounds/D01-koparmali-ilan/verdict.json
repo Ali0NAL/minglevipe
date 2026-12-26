@@ -1,0 +1,23 @@
+{
+  "scores": [
+    3,
+    2,
+    1,
+    3,
+    2,
+    2,
+    1,
+    3,
+    3,
+    3
+  ],
+  "floor": 0,
+  "floor_reason": "",
+  "fit": true,
+  "first_glance": "A tear-off street flyer turned into an event app: a designer made this around one clear idea, though the condensed white-on-blue poster type is a familiar look.",
+  "must_fix": [
+    "Landing page, vote section, 15 Ocak: the second and third strips touch at the foot; separate them so four votes can be counted",
+    "Invite, hanging strips: the date is set small and sideways, and the strip ends sit tight above the name field; enlarge the text or add room",
+    "Landing page, address slips: 'Açık adres bu yüzde yazar.' sits on a white slip half hidden by the blue one, so front and back are unclear; make the relation readable"
+  ]
+}

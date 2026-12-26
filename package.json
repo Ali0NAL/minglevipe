@@ -1,0 +1,24 @@
+{
+  "name": "minglevipe",
+  "private": true,
+  "packageManager": "pnpm@11.29.1",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "web": "pnpm --filter @minglevipe/web dev",
+    "mobile": "pnpm --filter @minglevipe/mobile start",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:integration": "pnpm --filter @minglevipe/api test:integration",
+    "build": "turbo run build",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript > packages/api/src/database.types.ts"
+  },
+  "devDependencies": {
+    "supabase": "3.8.0",
+    "turbo": "2.11.17",
+    "typescript": "catalog:"
+  }
+}

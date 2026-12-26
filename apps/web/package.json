@@ -1,0 +1,32 @@
+{
+  "name": "@minglevipe/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@minglevipe/api": "workspace:*",
+    "@minglevipe/core": "workspace:*",
+    "@minglevipe/i18n": "workspace:*",
+    "@minglevipe/tokens": "workspace:*",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "catalog:",
+    "next": "16.5.3",
+    "nodemailer": "^11.2.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "server-only": "0.0.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "catalog:",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "catalog:"
+  }
+}

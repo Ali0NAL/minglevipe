@@ -1,0 +1,26 @@
+{
+  "name": "@minglevipe/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./guest": "./src/guest.ts",
+    "./delivery": "./src/delivery.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test:integration": "vitest run test",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "@minglevipe/core": "workspace:*",
+    "@minglevipe/i18n": "workspace:*",
+    "@supabase/supabase-js": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
