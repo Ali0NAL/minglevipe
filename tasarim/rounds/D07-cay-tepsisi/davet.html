@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minglevipe</title>
+<style>
+@font-face{font-family:Rosario;font-weight:300 700;font-display:block;src:url(rosario-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Rosario;font-weight:300 700;font-display:block;src:url(rosario-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB}
+:root{--zemin:#FCEFF1;--masa:#F0BFC0;--alan:#FFFFFF;--metin:#32132F;--sonuk:#6A3A53;--eylem:#4553D8;--eylem-ustu:#FFFFFF;--ikincil:#FCEFF1;--cizgi:#D79AA3;--cay:#B5300F}
+*{box-sizing:border-box}html,body{margin:0}body{font:450 17px/1.45 Rosario,sans-serif;font-variant-numeric:lining-nums;color:var(--metin);background:var(--zemin);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.008em;text-wrap:balance}b{font-weight:700}
+button,input{font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;border-radius:0;appearance:none}button{cursor:pointer}a{color:inherit}svg{display:block;overflow:visible}
+:focus-visible{outline:3px solid var(--metin);outline-offset:3px;border-radius:12px}.cupb:focus-visible,g:focus{outline:none}g:focus-visible .gl>path:nth-of-type(1){stroke:var(--metin);stroke-width:6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t{position:relative;display:inline-flex;align-items:center;justify-content:center;isolation:isolate;text-decoration:none;font-weight:700;transition:transform var(--snappy-ms) var(--snappy)}.t>.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:var(--b)}
+button.t:active,a.t:active,.press:active{transform:scale(.96)}
+.t.go{color:var(--eylem-ustu)}.t{--b:var(--ikincil)}.t.go{--b:var(--eylem)}.t.go:hover{--b:#3845C4}.t>span:not(.sr){background:var(--b)}
+.t:not(.go):not(.sade){--b:var(--alan)}.t:not(.go):not(.sade)>.bg{stroke:var(--sonuk);stroke-width:1.6}.t:not(.go):not(.in1):hover{--b:var(--ikincil)}.t.in1 input{width:100%;height:100%;padding:0 24px;font-weight:700;border-radius:12px}.t.in1 input::placeholder{color:var(--sonuk);opacity:1;font-weight:400}.t.in1:focus-within>.bg{stroke:var(--eylem);stroke-width:2.5}.t.in1 input:focus{outline:none}
+.ac .cam{fill:url(#gCamA)}.ac .ken{stroke:#7582DF;stroke-width:2}.ac .agz{stroke:#8E99E8}
+.logo{display:inline-flex;align-items:center;gap:.34em;font-weight:700;letter-spacing:-.01em;line-height:1;text-decoration:none}.logo svg{height:1.2em;width:auto}
+.in .gl,.in .top{transform-box:fill-box;transform-origin:50% 100%}.top{transform-origin:50% 50%!important}
+@keyframes otur{from{transform:translateY(-34px);opacity:0}}@keyframes gel{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.in{animation:otur var(--smooth-ms) var(--smooth) both;animation-delay:min(calc(var(--i)*45ms),810ms)}.shg,.in .sh,.in .ca{animation:gel 240ms both;animation-delay:min(calc(var(--i)*45ms),810ms)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{max-width:390px;margin:0 auto;position:relative;overflow-x:hidden}
+header{padding:16px 24px 0}.logo{font-size:20px}
+h1{font-size:42px;margin-top:20px}.ne{font-size:23px;font-weight:700;line-height:1.3;margin-top:8px}.kim{color:var(--sonuk);margin-top:6px}
+#son{outline:none}.masa{position:relative;margin-top:46px;background:var(--masa);padding:0 24px 40px}.masa>.arc{position:absolute;left:0;top:-28px;width:100%;height:60px;fill:var(--masa)}
+.tepsi{position:relative;display:block;width:390px;margin:-16px -24px 0}
+.kac{margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:14px}.kac h2{font-size:32px;white-space:nowrap}.kac p{line-height:1.3;color:var(--metin)}
+form{margin-top:14px}.t.in1{display:flex;height:54px;font-size:18px}.cev{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:4px;margin-top:8px}.cev .t{height:58px;font-size:18px}.cev .go{font-size:21px}
+.uye{margin-top:9px;color:var(--sonuk)}
+.uye.hata{color:#8E1230;font-weight:700}
+.sonuc{display:flex;gap:16px;align-items:center;margin-top:14px;min-height:155px}.sonuc svg{width:74px;flex:none}.sonuc h3{font-size:25px}.sonuc p{margin-top:4px;line-height:1.35}.sonuc button{height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+.alt{padding:34px 24px 28px}.alt .not{font-size:19px;line-height:1.5}.adr{margin-top:28px}.adr h3{font-size:21px}.adr p{margin-top:3px}
+.tak{display:inline-flex;align-items:center;gap:11px;height:48px;margin-top:22px;font-size:19px;font-weight:700;color:var(--eylem);text-decoration:none}.sik{display:block;width:max-content;height:44px;line-height:44px;margin-top:14px;font-size:15px;color:var(--sonuk);text-underline-offset:4px}
+</style>
+</head>
+<body>
+<header>
+<span class="logo"><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="translate(16.8 25) rotate(5)"><path d="M-14 -22C-14 -11 -8.5 -9 -8.5 -1.5 -8.5 5 -12.8 6.5 -12.8 13.5 -12.8 19 -9 22 -3.5 22H3.5C9 22 12.8 19 12.8 13.5 12.8 6.5 8.5 5 8.5 -1.5 8.5 -9 14 -11 14 -22Z" fill="var(--mk,#4553D8)"/></g><g transform="translate(47.2 25) rotate(-5)"><path d="M-14 -22C-14 -11 -8.5 -9 -8.5 -1.5 -8.5 5 -12.8 6.5 -12.8 13.5 -12.8 19 -9 22 -3.5 22H3.5C9 22 12.8 19 12.8 13.5 12.8 6.5 8.5 5 8.5 -1.5 8.5 -9 14 -11 14 -22Z" fill="var(--mk2,#C23A12)"/></g></svg><span>Minglevipe</span></span>
+<h1>Halı saha maçı</h1>
+<p class="ne">9 Ocak Cumartesi, 20:00<br>Kadıköy</p>
+<p class="kim">Mert Can Yıldırımoğlu düzenliyor</p>
+</header>
+<main>
+<section class="masa">
+<svg class="arc" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 28Q195 -28 410 28V60H-20Z"/></svg>
+<svg class="tepsi" id="tepsi" viewBox="-430 -262 860 442" role="img" aria-label="14 bardaklık tepsi: 11 bardak dolu, 3 bardak boş"></svg>
+<div class="kac" aria-live="polite"><h2><span id="yer">3</span> yer kaldı</h2><p>14 kişilik, <span id="gel">11</span> kişi geliyor,<br><span id="bel">2</span> kişi belki dedi.</p></div>
+<form id="f" novalidate>
+<label class="t in1"><span class="sr">Adın</span><input id="ad" name="ad" placeholder="Adın" autocomplete="given-name" maxlength="40" aria-describedby="uye"></label>
+<div class="cev"><button class="t go" data-c="geliyorum"><span>Geliyorum</span></button><button class="t" data-c="belki"><span>Belki</span></button><button class="t" data-c="gelemem"><span>Gelemem</span></button></div>
+<p class="uye" id="uye">Üye olman gerekmez.</p>
+</form>
+<div class="sonuc" id="son" tabindex="-1" hidden><svg viewBox="-62 -168 140 212" aria-hidden="true"></svg><div><h3></h3><p></p><button class="press" type="button">Cevabını değiştir</button></div></div>
+</section>
+<section class="alt">
+<p class="not">Bu sefer erken gelin, ısınmadan girince Efe’nin dizi gidiyor. Krampon yoksa halı saha ayakkabısı da olur.</p>
+<div class="adr"><h3>Açık adres</h3><p id="adr">“Geliyorum” diyenlere görünür.</p></div>
+<a class="tak press" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 1.500a1.500 1.500 0 0 1 1.500 1.500v1h7V3a1.500 1.500 0 0 1 3 0v1H22c0 5-2 5.500-2 9s2 3.500 2 6-1.500 3.500-3.500 3.500h-13C3.500 22.500 2 21.500 2 19s2-2.500 2-6-2-4-2-9h3.500V3A1.500 1.500 0 0 1 7 1.500ZM10.700 9.500v3.200H7.500v2.600h3.200v3.200h2.600v-3.200h3.200v-2.600h-3.200V9.500Z"/></svg>Takvime ekle</a>
+<a class="sik" href="#">Etkinliği şikâyet et</a>
+</section>
+</main>
+<script>
+// Bardak: dönel cisim. Silueti, yükseklik boyunca dizilen elipslerin zarfından hesaplanır.
+const E=30*Math.PI/180,S=Math.sin(E),C=Math.cos(E),TN=S/C;
+const P=[[0,29],[3,33],[10,38],[24,43.5],[42,45.5],[60,42.5],[80,36],[98,32.6],[114,33.6],[130,38.2],[146,45],[158,50]];
+const M=P.map((p,i)=>i==0?(P[1][1]-p[1])/(P[1][0]-p[0]):i==P.length-1?(p[1]-P[i-1][1])/(p[0]-P[i-1][0]):(P[i+1][1]-P[i-1][1])/(P[i+1][0]-P[i-1][0]));
+const HT=158,L0=11,L1=133,n1=v=>Math.round(v*10)/10;
+function prof(h){h=Math.max(0,Math.min(HT,h));let i=0;while(i<P.length-2&&h>P[i+1][0])i++;const a=P[i],b=P[i+1],d=b[0]-a[0],t=(h-a[0])/d,t2=t*t,t3=t2*t;
+ const r=(2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*d*M[i]+(3*t2-2*t3)*b[1]+(t3-t2)*d*M[i+1];
+ const dr=((6*t2-6*t)*a[1]+(3*t2-4*t+1)*d*M[i]+(6*t-6*t2)*b[1]+(3*t2-2*t)*d*M[i+1])/d;return[r,dr]}
+function edge(h,ins=0){let[r,d]=prof(h);r-=ins;const q=Math.max(-.97,Math.min(.97,d*TN));return[r*Math.sqrt(1-q*q),-h*C+r*S*q,r,q]}
+function body(h0,h1,ins=0,step=5,front=0){const pts=[];for(let h=h0;h<h1-.01;h+=h<12?1:h<30?3:step)pts.push(edge(h,ins));pts.push(edge(h1,ins));
+ const b=pts[0],t=pts[pts.length-1];let s='M'+n1(-t[0])+' '+n1(t[1]);
+ for(let i=pts.length-2;i>=0;i--)s+='L'+n1(-pts[i][0])+' '+n1(pts[i][1]);
+ s+=`A${n1(b[2])} ${n1(b[2]*S)} 0 ${b[3]<0?1:0} 0 ${n1(b[0])} ${n1(b[1])}`;
+ for(let i=1;i<pts.length;i++)s+='L'+n1(pts[i][0])+' '+n1(pts[i][1]);
+ return s+`A${n1(t[2])} ${n1(t[2]*S)} 0 ${front?0:t[3]>0?1:0} ${front?1:0} ${n1(-t[0])} ${n1(t[1])}Z`}
+// Cam yüzeyinde duran şerit (ışık yansıması): a,b = açının cosinüsü
+function strip(a,b,h0,h1,ins=2){const A=[],B=[];for(let i=0;i<=30;i++){const u=i/30,h=h0+(h1-h0)*u,[r]=prof(h),w=Math.sin(Math.PI*Math.pow(u,.8)),m=(a+b)/2,x0=m+(a-m)*w,x1=m+(b-m)*w,R=r-ins;
+ A.push(n1(R*x0)+' '+n1(-h*C+R*S*Math.sqrt(1-x0*x0)));B.unshift(n1(R*x1)+' '+n1(-h*C+R*S*Math.sqrt(1-x1*x1)))}return'M'+A.concat(B).join('L')+'Z'}
+const el=(h,ins,x)=>{const[r]=prof(h);return`<ellipse cy="${n1(-h*C)}" rx="${n1(r-ins)}" ry="${n1((r-ins)*S)}" ${x}/>`};
+const lvl=l=>L0+(L1-L0)*l;
+const teaD=l=>body(L0,Math.max(L0+.5,lvl(l)),2.6);
+const G={outer:body(0,HT),win:strip(-.86,-.5,16,150),win2:strip(.72,.86,20,92),win3:strip(.78,.9,104,146)};
+// Gölge ve çaydan geçen ışık; tepsi varsa ayrı katmanda durur ve tepsinin tabanında kesilir.
+const golge=(l,s)=>`<ellipse class="sh" cx="20" cy="9" rx="50" ry="23" fill="url(#gSh)"/><ellipse class="ca"${s?` id="ca${s}"`:''} cx="27" cy="13" rx="30" ry="12" fill="url(#gCa)" opacity="${l>0?1:0}"/>`;
+let sno=0,taban='';
+function glass(l=0,o={}){const on=l>0,top=lvl(l),[tr]=prof(top);
+ return `<g class="cup${on?' full':''}" data-l="${l}"${o.s?` data-s="${o.s}"`:''}>`+(o.s?'':golge(l))+
+ `<g class="gl">`+
+ `<path d="${G.outer}" class="cam" fill="url(#gCam)"/>`+
+ el(7,3,'fill="#fff" opacity=".22"')+
+ `<path class="tea" d="${on?teaD(l):''}" fill="url(#gCay)"/><path class="tea2" d="${on?teaD(l):''}" fill="url(#gIsik)"/>`+
+ `<ellipse class="top" cy="${n1(-top*C)}" rx="${n1(tr-2.6)}" ry="${n1((tr-2.6)*S)}" fill="url(#gYuz)" stroke="#FFB066" stroke-width="1.3" opacity="${on?1:0}"/>`+
+ `<path d="${body(0,L0-2,0,5,1)}" fill="url(#gDip)"/>`+
+ `<path d="${G.outer}" class="ken" fill="none" stroke="url(#gKen)" stroke-width="1.6"/>`+
+ el(HT,0,'class="agz" fill="none" stroke="url(#gAgz)" stroke-width="2.8"')+el(HT-1.5,3,'fill="none" stroke="#8D9AE6" stroke-width=".9" opacity=".7"')+
+ `<path d="${G.win}" fill="url(#gWin)"/><path d="${G.win2}" fill="#fff" opacity=".42"/><path d="${G.win3}" fill="#fff" opacity=".6"/>`+
+ `</g></g>`}
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gSh"><stop offset="0" stop-color="#141A5C" stop-opacity=".5"/><stop offset=".55" stop-color="#141A5C" stop-opacity=".28"/><stop offset="1" stop-color="#141A5C" stop-opacity="0"/></radialGradient>
+<radialGradient id="gCa"><stop offset="0" stop-color="#FF9A4A" stop-opacity=".85"/><stop offset=".5" stop-color="#F0702E" stop-opacity=".45"/><stop offset="1" stop-color="#F0702E" stop-opacity="0"/></radialGradient>
+<linearGradient id="gCam"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".2" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".46"/></linearGradient>
+<linearGradient id="gKen" x2="1" y2=".35"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#C3CBFF" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient><linearGradient id="gAgz" x2="1" y2=".6"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#D5DBFF"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="gCay"><stop offset="0" stop-color="#5C0D08"/><stop offset=".1" stop-color="#7E1509"/><stop offset=".38" stop-color="#A8260C"/><stop offset=".68" stop-color="#CC4014"/><stop offset=".87" stop-color="#E56A22"/><stop offset="1" stop-color="#94200A"/></linearGradient>
+<radialGradient id="gIsik" cx=".68" cy=".78" r=".55"><stop offset="0" stop-color="#FFAE52" stop-opacity=".85"/><stop offset=".45" stop-color="#F9883A" stop-opacity=".45"/><stop offset="1" stop-color="#F9883A" stop-opacity="0"/></radialGradient>
+<radialGradient id="gYuz" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#9A220B"/><stop offset=".7" stop-color="#BC3A12"/><stop offset="1" stop-color="#F08A3C"/></radialGradient>
+<linearGradient id="gDip" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".6" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#C9D0FF" stop-opacity=".85"/></linearGradient>
+<linearGradient id="gZem" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#5563E4"/><stop offset="1" stop-color="#4150D2"/></linearGradient>
+<linearGradient id="gYan"><stop offset="0" stop-color="#2C389F"/><stop offset=".3" stop-color="#3B49C6"/><stop offset=".75" stop-color="#2C389F"/><stop offset="1" stop-color="#222C85"/></linearGradient>
+<linearGradient id="gRim" x2=".6" y2="1"><stop offset="0" stop-color="#A9B3FF"/><stop offset=".45" stop-color="#6C7AF0"/><stop offset="1" stop-color="#8B97FA"/></linearGradient>
+<linearGradient id="gWin" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<radialGradient id="gYer"><stop offset="0" stop-color="#6B2238" stop-opacity=".42"/><stop offset=".7" stop-color="#6B2238" stop-opacity=".26"/><stop offset="1" stop-color="#6B2238" stop-opacity="0"/></radialGradient>
+<linearGradient id="gCamA"><stop offset="0" stop-color="#5E6CDD" stop-opacity=".5"/><stop offset=".16" stop-color="#A9B2F2" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity=".45"/><stop offset=".86" stop-color="#A9B2F2" stop-opacity=".3"/><stop offset="1" stop-color="#5E6CDD" stop-opacity=".5"/></linearGradient></defs></svg>`;
+// Tepsi: planı süperelips, yanlarda bardağın beli gibi içeri girer.
+function plan(w,d,ins,lift,wst,p=3.2){const a=[];for(let i=0;i<120;i++){const t=i/120*2*Math.PI,c=Math.cos(t),s=Math.sin(t);
+ const z=Math.sign(s)*Math.pow(Math.abs(s),2/p)*(d-ins),k=z/(d),x=Math.sign(c)*Math.pow(Math.abs(c),2/p)*(w-ins)*(1-wst*Math.pow(Math.cos(Math.min(1,Math.abs(k))*Math.PI/2),2));
+ a.push(n1(x)+' '+n1(z*S-lift*C))}return'M'+a.join('L')+'Z'}
+function tray(w,d,o={}){const k=o.k||1,wst=o.wst??.06,p=o.p||3.2,h=20*k,pl=(i,l)=>plan(w,d,i,l,wst,p);let side='';for(let i=0;i<=5;i++)side+=pl(4*k*(1-i/5),h*i/5);
+ taban='tb'+(++sno);
+ return `<clipPath id="${taban}"><path d="${pl(14*k,2*k)}"/></clipPath><g class="tray"><ellipse cx="${n1(w*.03+8*k)}" cy="${n1(d*S*.16+14*k)}" rx="${n1(w*1.13)}" ry="${n1(d*S*1.2+14*k)}" fill="url(#gYer)"/>`+
+ `<path d="${side}" fill="url(#gYan)"/><path d="${pl(0,h)}" fill="url(#gRim)"/><path d="${pl(5*k,h-1*k)}" fill="#3643B8"/><path d="${pl(13*k,2*k)}" fill="url(#gZem)"/></g>`}
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SP={snappy:[18,320,.6],smooth:[22,180,1],bouncy:[11,160,.9]};
+function springAt([c,k,m],t){const w=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m));if(z>=1)return 1-Math.exp(-w*t)*(1+w*t);const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))}
+const css={};for(const n in SP){let e=0;for(let t=0;t<2;t+=.01)if(Math.abs(1-springAt(SP[n],t))>.005)e=t+.01;css[n]={easing:'linear('+Array.from({length:25},(_,i)=>i==24?1:springAt(SP[n],e*i/24).toFixed(3))+')',duration:Math.round(e*1000)};
+ document.documentElement.style.setProperty('--'+n,css[n].easing);document.documentElement.style.setProperty('--'+n+'-ms',css[n].duration+'ms')}
+document.body.insertAdjacentHTML('afterbegin',DEFS);
+// Bardağın bel eğrisi, düğme ve alanların yan kenarı olur.
+function tulip(w,h){const a=Math.min(7,h*.11),r=Math.min(26,h*.44),t=Math.min(8,h*.14),b=1.5;
+ return`M${t} 0H${w-t}C${w-t*.3} 0 ${w+.4} ${t*.5} ${w-.6} ${t}C${w-2} ${h*.28} ${w-a} ${h*.3} ${w-a} ${h*.45}C${w-a} ${h*.62} ${w-b} ${h*.58} ${w-b} ${h*.76}C${w-b} ${h*.92} ${w-b-r*.4} ${h} ${w-b-r} ${h}H${b+r}C${b+r*.4} ${h} ${b} ${h*.92} ${b} ${h*.76}C${b} ${h*.58} ${a} ${h*.62} ${a} ${h*.45}C${a} ${h*.3} 2 ${h*.28} .6 ${t}C-.4 ${t*.5} ${t*.3} 0 ${t} 0Z`}
+function shape(e){const w=e.offsetWidth,h=e.offsetHeight;if(!w)return;let s=$(':scope>.bg',e);if(!s){e.insertAdjacentHTML('afterbegin','<svg class="bg" aria-hidden="true"><path/></svg>');s=$(':scope>.bg',e)}s.firstChild.setAttribute('d',tulip(w,h))}
+const ro=new ResizeObserver(a=>a.forEach(x=>shape(x.target)));$$('.t').forEach(e=>{shape(e);ro.observe(e)});
+// Tepsi üstünde bardaklar: rows=[[adet, derinlik]], lv arkadan öne doluluk
+let order=0;
+function cups(rows,lv,o={}){const gap=o.gap||142;let k=0,s='',g='';rows.forEach(([n,z],ri)=>{const f=(o.persp??.05)*(ri-(rows.length-1)/2)+1;for(let i=0;i<n;i++){const x=(i-(n-1)/2)*gap*f;const T=`transform="translate(${n1(x+(o.x||0))} ${n1(z*S)}) scale(${n1(f*100)/100})"`,I=`style="--i:${Math.min(order++,18)}"`,id=++sno;g+=`<g ${T}><g class="shg" ${I}>${golge(lv[k],id)}</g></g>`;s+=`<g ${T}><g class="in" data-k="${k}" ${I}>${glass(lv[k++],{s:id})}</g></g>`}});return`<g clip-path="url(#${o.clip||taban})">${g}</g>`+s}
+function setLevel(c,l){const t=$('.tea',c),d=l>.005?teaD(l):'',h=lvl(l),[r]=prof(h),e=$('.top',c);t.setAttribute('d',d);$('.tea2',c).setAttribute('d',d);
+ e.setAttribute('cy',n1(-h*C));e.setAttribute('rx',n1(r-2.6));e.setAttribute('ry',n1((r-2.6)*S));e.style.opacity=l>.005?1:0;($('.ca',c)||$('#ca'+c.dataset.s)).style.opacity=l;c.dataset.l=l;c.classList.toggle('full',l>.01)}
+function fill(c,to=1,pour=true){const from=+c.dataset.l;c.dataset.to=to;if(calm){setLevel(c,to);return}
+ let st;if(pour&&to>from){$('.gl',c).insertAdjacentHTML('beforeend','<path class="st" stroke="#D9591A" stroke-width="7" stroke-linecap="round" fill="none"/>');st=$('.st',c)}
+ const t0=performance.now(),D=pour?620:0;(function f(n){const t=(n-t0)/1000,p=D?Math.max(0,Math.min(1,t*1000/D)):1;
+  // doldur, sonra çay biraz çalkalanıp durulsun
+  let l=D?from+(to-from)*(p<1?p*p*(3-2*p):1):from+(to-from)*springAt(SP.smooth,t);
+  if(c.dataset.to!=to){st?.remove();return}
+  setLevel(c,Math.max(0,l));const after=D?t-D/1000:t,w=after>0?Math.exp(-after*5)*Math.sin(after*20)*5:Math.sin(t*34)*1.2;$('.top',c).style.transform=`rotate(${w}deg)`;
+  if(st){const y=-lvl(l)*C;if(p<.82)st.setAttribute('d',`M0 ${n1(-315+Math.max(0,p-.6)*1400)}V${n1(y)}`);else{st.remove();st=null}}
+  if(after<1)requestAnimationFrame(f);else{setLevel(c,to);$('.top',c).style.transform=''}})(t0)}
+function nudge(c){if(calm)return;const g=$('.gl',c);g.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-10px) rotate(-3deg)',offset:.3},{transform:'none'}],{duration:460,easing:'ease-out'});
+ const t=$('.top',c);t.animate([0,5,-4,2.5,-1.500,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:900,easing:'ease-out'})}
+function swap(e,txt){if(e.textContent===String(txt))return;e.textContent=txt;if(!calm)e.animate([{transform:'translateY(-.35em)',opacity:0},{transform:'none',opacity:1}],css.snappy)}
+const fold=s=>s.trim().replace(/\s+/g,' ');
+const T=$('#tepsi'),ROW=[[5,-160],[4,0],[5,160]],LV=[1,1,1,1,1,1,1,1,1,1,0,0,0,1];
+T.innerHTML=tray(412,272,{p:3.7})+cups(ROW,LV);
+let mine=null,yer=3,gel=11,bel=2;const cup=k=>$(`[data-k="${k}"] .cup`,T);
+$$('.cup',T).forEach(c=>c.addEventListener('click',()=>nudge(c)));
+function show(){swap($('#yer'),yer);swap($('#gel'),gel);swap($('#bel'),bel);T.setAttribute('aria-label',`14 bardaklık tepsi: ${gel} bardak dolu, ${yer} bardak boş`)}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const c=e.submitter?.dataset.c||'geliyorum',ad=fold($('#ad').value),u=$('#uye');
+ if(!ad){u.textContent='Önce adını yaz.';u.classList.add('hata');$('#ad').focus();return}
+ u.textContent='Üye olman gerekmez.';u.classList.remove('hata');mine=c;const b=$('#son');
+ const S1={geliyorum:[1,`${ad}, geliyorsun`,'Yerin ayrıldı.'],belki:[.5,`${ad}, belki dedin`,'Kesinleşince cevabını değiştir.'],gelemem:[0,`${ad}, gelemiyorsun`,'Fikrin değişirse cevabını değiştir.']}[c];
+ $('svg',b).innerHTML=`<g class="in" style="--i:0">${glass(S1[0])}</g>`;$('h3',b).textContent=S1[1];$('p',b).textContent=S1[2];$('#f').hidden=true;b.hidden=false;b.focus({preventScroll:true});
+ if(c=='geliyorum'){fill(cup(11));yer--;gel++;$('#adr').textContent='Artık görebilirsin, burada yazar.'}if(c=='belki')bel++;setTimeout(show,calm?0:480)});
+$('#son button').addEventListener('click',()=>{if(mine=='geliyorum'){fill(cup(11),0,false);yer++;gel--;$('#adr').textContent='“Geliyorum” diyenlere görünür.'}if(mine=='belki')bel--;mine=null;$('#son').hidden=true;$('#f').hidden=false;$$('.t').forEach(shape);show();$('#ad').focus()});
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+// node build.mjs: bu klasördeki kaynaklardan bir üstteki davet, planlarim ve tanitim sayfalarını üretir.
+import{readFileSync as r,writeFileSync as w}from'node:fs';
+const S=import.meta.dirname,O=S+'/..';
+const sp=(c,k,m)=>{const w0=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),at=t=>{if(z>=1)return 1-Math.exp(-w0*t)*(1+w0*t);const d=w0*Math.sqrt(1-z*z);return 1-Math.exp(-z*w0*t)*(Math.cos(d*t)+z*w0/d*Math.sin(d*t))};let e=0;for(let t=0;t<2;t+=.01)if(Math.abs(1-at(t))>.005)e=t+.01;return[`linear(${Array.from({length:25},(_,i)=>i===24?1:+at(e*i/24).toFixed(3)).join(',')})`,Math.round(e*1000)]};
+const y=Object.entries({snappy:[18,320,.6],smooth:[22,180,1],bouncy:[11,160,.9]}).map(([n,v])=>{const[a,b]=sp(...v);return`--${n}:${a};--ms-${n}:${b}ms`}).join(';');
+const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 1H23Q27 1 27 5V22.500A3.500 3.500 0 0 1 20 22.500V11.500A1.300 1.300 0 0 0 17.400 11.500V14.600C16.600 16.400 15.600 14.700 14.300 15.700 13 16.700 11.900 15 10.600 15.800V11.500A1.300 1.300 0 0 0 8 11.500V22.500A3.500 3.500 0 0 1 1 22.500V5Q1 1 5 1Z" fill="var(--l1,#4553D8)"/><path d="M20 20.500A3.500 3.500 0 0 1 27 20.500V22.500A3.500 3.500 0 0 1 20 22.500Z" fill="var(--l2,#FFBE55)"/></svg>`;
+for(const n of['davet','planlarim','tanitim']){let h=r(`${S}/${n}.html`,'utf8');h=h.replace('/*ORTAK*/',()=>r(S+'/ortak.css','utf8').replace('/*YAY*/',y)).replace('/*KOCAN*/',()=>r(S+'/kocan.js','utf8')).replace(/\{\{logo (\d+)\}\}/g,(_,s)=>logo(s));w(`${O}/${n}.html`,h)}

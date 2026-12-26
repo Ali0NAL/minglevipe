@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halı saha maçı, Minglevipe</title>
+<style>
+/*ORTAK*/
+main{width:100%;max-width:430px;margin:0 auto;padding:16px 14px 36px;overflow:hidden}
+.ust{padding:0 6px;height:44px;display:flex;align-items:center;font-size:21px}
+.ilan{margin-top:4px}
+.ilan>.yz{clip-path:polygon(0 0,calc(100% - 58px) 0,calc(100% - 58px) 58px,100% 58px,100% 100%,0 100%)}.yz{padding:24px 22px 16px}.yz h1{font-size:45px}.yz .ne{font-size:25px;font-weight:600;line-height:1.24;margin-top:10px}.yz .kim{margin-top:10px;font-size:16px}
+.alt{position:relative;height:176px;padding:42px 0 0 8px}
+.alt h2{font-size:34px;white-space:nowrap}.alt h2 b{display:inline-block;font-weight:inherit}.alt p{margin-top:6px;font-size:16px;line-height:1.4}
+.cev{position:relative}
+.ad{display:block;position:relative}.ad span{position:absolute;left:18px;top:16px;line-height:24px;color:var(--sonuk)}
+.ad input{display:block;width:100%;height:56px;border-radius:20px 20px 9px 9px;background:#fff;padding:0 18px 0 70px;font-size:20px;font-weight:600;box-shadow:0 8px 14px -8px rgba(122,42,44,.3)}
+.uc{display:flex;gap:5px;margin-top:5px}.uc .dil{min-height:66px;padding:0 0 4px;border-radius:9px 9px 32px 32px;flex:1;font-size:19px}.uc .e{flex:1.55;font-size:24px}
+.uc .dil[aria-pressed=true]{background:var(--metin);color:#fff;box-shadow:inset 0 -4px 0 #220C20}
+.ip{margin:12px 6px 0;color:var(--sonuk);font-size:16px;min-height:24px}.ip.uy{color:var(--metin);font-weight:600}
+.bilet{position:relative;height:132px;display:none}.bilet svg{position:absolute;left:0;top:0}.bilet div{position:absolute;left:28px;top:20px;right:92px}.bilet:focus{outline:0}
+.bilet h3{display:flex;gap:.25em;font-size:28px;white-space:nowrap;line-height:1.2}.bilet h3 span{overflow:hidden;text-overflow:ellipsis;min-width:0}.bilet p{font-size:16px;line-height:1.4}
+.deg{display:none;min-height:44px;margin-left:6px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;font-size:16px}
+.gel .form{display:none}.gel .bilet{display:block}.gel .deg{display:inline-block}
+.not{margin-top:34px;padding:0 6px}.not>p{font-size:20px;line-height:1.42;text-wrap:pretty}
+.adr{margin-top:28px}.adr h2{font-size:23px}.adr p{margin-top:4px}
+.tak{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:22px;font-weight:600;font-size:20px;color:#2F3BB8;text-decoration:none}
+.sik{display:flex;align-items:center;width:max-content;min-height:44px;margin-top:20px;font-size:15px;color:var(--sonuk);text-underline-offset:4px}
+</style></head><body><main>
+<div class="ust"><span class="logo">{{logo 26}}Minglevipe</span></div>
+<header class="ilan" id="ilan"><div class="yz"><h1>Halı saha maçı</h1><p class="ne">9 Ocak Cumartesi, 20:00<br>Kadıköy</p><p class="kim">Mert Can Yıldırımoğlu düzenliyor</p></div></header>
+<div class="alt"><h2 aria-live="polite"><b id="yer">3</b> yer kaldı</h2><p>14 kişilik<br><span id="gel">11</span> kişi geliyor, <span id="bel">2</span> belki</p></div>
+<section class="cev" id="cev" aria-label="Cevabın">
+ <form class="form" novalidate><label class="ad"><span>Adın</span><input id="ad" autocomplete="given-name" maxlength="40"></label>
+ <div class="uc"><button class="dil e" value="gel" type="submit">Geliyorum</button><button class="dil ik" type="button" id="b" aria-pressed="false">Belki</button><button class="dil ik" type="button" id="h" aria-pressed="false">Gelemem</button></div>
+ <p class="ip" id="ip" role="status">Üye olman gerekmez.</p></form>
+ <div class="bilet" id="bilet" tabindex="-1"><svg width="362" height="120" viewBox="0 0 362 120" aria-hidden="true"><g transform="translate(6 60) rotate(-90)"></g></svg><div><h3><span id="bad"></span> geliyor</h3><p>Halı saha maçı<br>9 Ocak Cumartesi, 20:00</p></div></div>
+ <button class="deg" id="deg" type="button">Cevabını değiştir</button>
+</section>
+<section class="not"><p>Bu sefer erken gelin, ısınmadan girince Efe’nin dizi gidiyor. Krampon yoksa halı saha ayakkabısı da olur.</p>
+<div class="adr"><h2>Açık adres</h2><p id="adr">“Geliyorum” diyenlere görünür.</p></div>
+<a class="tak bas" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 3H22Q25 3 25 6V17A8 8 0 0 1 17 25H9A8 8 0 0 1 1 17V6Q1 3 4 3ZM5 9.500V17A4 4 0 0 0 9 21H17A4 4 0 0 0 21 17V9.500ZM11.700 11H14.300V13.700H17V16.300H14.300V19H11.700V16.300H9V13.700H11.700Z" fill="currentColor" fill-rule="evenodd"/><path d="M7 0.500H10V5H7ZM16 0.500H19V5H16Z" fill="currentColor"/></svg>Takvime ekle</a>
+<a class="sik" href="#">Etkinliği şikâyet et</a></section>
+</main>
+<script>
+/*KOCAN*/
+const $=i=>document.getElementById(i),kap=$('ilan'),W=kap.clientWidth,H=kap.clientHeight,BOS=[8,10,12];
+const sl=K.taras(14,W,3.4).map((s,i)=>({...s,hal:BOS.includes(i)?'asili':'kopuk',yazi:`<text transform="translate(-5 16) rotate(90)" font-family="Winky" font-size="15.500" font-weight="600" fill="#fff">9 Ocak, 20:00</text>`}));
+const a=K.ilan(kap,{W,H,g:3.4,b:7,L:204,rl:88,a:3.5,fi:.2,sal:.5,kok:14,u:5,kose:38,slips:sl,R:24,dokun:(s,p)=>p.ittir(s.i,90)});
+const say=(y,g,b)=>{const e=$('yer');if(+e.textContent!==y){e.textContent=y;if(!K.az)e.animate([{transform:'translateY(-.45em)',opacity:.2},{transform:'none',opacity:1}],{duration:560,easing:getComputedStyle(document.documentElement).getPropertyValue('--bouncy')||'ease-out'})}$('gel').textContent=g;$('bel').textContent=b};
+let hal='yok',ben=10;const uyar=(m,u)=>{$('ip').textContent=m;$('ip').classList.toggle('uy',!!u)};
+const ad=()=>{const v=$('ad').value.trim();if(!v){uyar('Önce adını yaz.',1);$('ad').focus()}return v};
+const secim=()=>{$('b').setAttribute('aria-pressed',hal==='belki');$('h').setAttribute('aria-pressed',hal==='yok2')};
+function biletCiz(q){const S=(v)=>v,g=$('bilet').querySelector('g');g.innerHTML=K.serit({w:112,L:384,rl:S(120)+(1-q)*250,a:3.7+(1-q)*9,sal:.05,fi:.12,yan:1,don:-1,kop:8,kn:9,t:4,golge:.6,kalin:3})}
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=ad();if(!v||hal==='ucuyor')return;
+ hal='ucuyor';const k=kap.getBoundingClientRect(),c=$('cev').getBoundingClientRect(),s=sl[ben];
+ say(2,12,2);
+ a.kopar(ben,{x:-(s.x+s.w/2)+10,y:c.top-k.top-H+66,s:1.7},()=>{hal='geliyor';$('bad').textContent=v;$('cev').classList.add('gel');$('adr').textContent='Geliyorsun, sokak ve kapı numarası artık sana açık.';
+  $('bilet').focus({preventScroll:true});if(K.az)return biletCiz(1);let q=.25,h=0,t0=0;(function f(t){const d=Math.min(.03,(t-t0)/1000||.016);t0=t;for(let i=0;i<4;i++){h+=((1-q)*180-22*h)*d/4;q+=h*d/4}biletCiz(q);if(Math.abs(1-q)+Math.abs(h)>.004)requestAnimationFrame(f);else biletCiz(1)})(performance.now())})});
+$('b').onclick=()=>{const v=ad();if(!v)return;if(hal!=='belki'){hal='belki';a.belki(ben);say(3,11,3);uyar('Belki dedin '+v+'. Kesinleşince “Geliyorum”a bas.')}secim()};
+$('h').onclick=()=>{const v=ad();if(!v)return;if(hal==='belki')a.as(ben);hal='yok2';say(3,11,2);uyar('Haber verdin, sağ ol '+v+'.');secim()};
+$('deg').onclick=()=>{hal='yok';$('cev').classList.remove('gel');a.as(ben);say(3,11,2);secim();uyar('Üye olman gerekmez.');$('adr').textContent='“Geliyorum” diyenlere görünür.'};
+</script></body></html>

@@ -1,0 +1,58 @@
+body{font-size:20px;min-width:1200px;overflow-x:hidden}main{display:block}.w{width:1280px;margin:0 auto;position:relative}p{text-wrap:pretty}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:28px}.logo{font-size:29px}.gir{display:inline-flex;align-items:center;height:48px;font-weight:700;text-underline-offset:5px}
+.kahr{display:grid;grid-template-columns:900px 310px;align-items:end;justify-content:space-between;margin-top:50px}h1{font-size:78px;line-height:1.02;letter-spacing:-.018em}.t.go{height:66px;width:270px;font-size:24px}.kahr .t{margin-top:22px}
+h2{font-size:50px;letter-spacing:-.012em}
+.masa{position:relative;margin-top:86px;background:var(--masa)}.arc{position:absolute;left:0;top:-66px;width:100%;height:100px;fill:var(--masa)}
+.sahne{position:relative;height:392px}.sahne svg{position:absolute;left:176px;top:-52px;width:928px}.sahne svg .cup{cursor:pointer}
+.yan{position:absolute;top:96px}.yan h2{font-size:36px}.yan p{margin-top:8px}.yan.a{left:0;width:190px}.yan.b{right:0;width:190px}
+.cev{display:grid;grid-template-columns:480px 720px;justify-content:space-between;align-items:start;padding:20px 0 84px}.cev h2{font-size:42px}.cev p.g{margin-top:12px}
+.sat{display:grid;grid-template-columns:1fr 192px 112px 128px;gap:6px}.sat .t{height:66px;width:auto;font-size:21px}.sat .go{font-size:24px}.dur{margin-top:14px;min-height:29px;font-weight:700}
+.oyl{padding:96px 0 92px}.oyl .ust{display:grid;grid-template-columns:600px 510px;justify-content:space-between;align-items:end}
+.uctepsi{display:flex;justify-content:space-between;margin-top:46px;align-items:flex-end}.uctepsi li{line-height:1.3}.uctepsi b{display:block;font-size:30px;line-height:1.15}.uctepsi svg{margin-bottom:14px}.uctepsi .m{display:flex;justify-content:space-between;align-items:flex-end;padding:0 6px}.uctepsi .m strong{font-size:30px;line-height:1.15}
+.adres{background:var(--eylem);color:#fff}.adres .w{display:grid;grid-template-columns:430px 310px 430px;justify-content:space-between;align-items:center;padding:66px 0 60px}.adres p{margin-top:16px}.kim{display:flex;align-items:center;gap:26px}.kim svg{width:186px;flex:none}.kim b{display:block;white-space:nowrap;font-size:26px;line-height:1.2}.kim span{display:block;margin-top:8px}
+.yedek{height:590px;overflow:hidden}.yedek svg{position:absolute;left:-176px;top:88px;width:1300px}.yedek .met{position:absolute;left:760px;top:76px;width:520px}.yedek .met p{margin-top:14px}.yedek .cup{cursor:pointer}.yedek .bek{transition:transform var(--smooth-ms) var(--smooth),opacity 240ms}
+.son{background:var(--masa)}.son .kur{display:flex;justify-content:space-between;align-items:center;padding:64px 0 60px}.son .t.go{height:76px;width:310px;font-size:27px}
+footer{display:flex;justify-content:space-between;align-items:center;padding:0 0 30px}footer .logo{font-size:25px}footer nav a{display:inline-flex;align-items:center;height:44px;margin-left:34px;font-size:18px;text-underline-offset:4px}
+=====
+<div class="w"><header><span class="logo">{{logo}}</span><a class="gir" href="#">Giriş yap</a></header>
+<div class="kahr"><h1>Planı kur, linki gruba at,<br>kaç yer kaldı gör.</h1><div><p>Minglevipe, “bir ara buluşalım” cümlesini günü, yeri ve gelenleri belli bir plana çevirir.</p><a class="t go" href="#"><span>Etkinlik oluştur</span></a></div></div></div>
+<main>
+<section class="masa"><svg class="arc" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 66Q720 -66 1500 66V100H-60Z"/></svg>
+<div class="w sahne"><svg id="buyuk" viewBox="-464 -262 928 560" aria-label="Halı saha maçının tepsisi"></svg>
+<div class="yan a"><h2>Halı saha maçı</h2><p>9 Ocak Cumartesi<br>20:00, Kadıköy</p></div>
+<div class="yan b" aria-live="polite"><h2><span id="yer">3</span> yer kaldı</h2><p>14 kişilik,<br><span id="gel">11</span> kişi geliyor,<br><span id="bel">2</span> kişi belki dedi.</p></div></div>
+<div class="w cev"><div><h2>Cevap vermek için üye olmak gerekmez</h2><p class="g">Davet edilen linke dokunur, adını yazar, cevabını seçer. Uygulama indirmez.</p></div>
+<form id="f" novalidate><div class="sat"><label class="t in1"><span class="sr">Adın</span><input id="ad" placeholder="Adın" maxlength="40" autocomplete="off" aria-describedby="dur"></label><button class="t go" data-c="geliyorum"><span>Geliyorum</span></button><button class="t" data-c="belki"><span>Belki</span></button><button class="t" data-c="gelemem"><span>Gelemem</span></button></div><p class="dur" id="dur" aria-live="polite">Adını yaz, “Geliyorum” de: tepside bir bardak dolar.</p></form></div>
+</section>
+<section class="w oyl"><div class="ust"><h2>Gün belli değilse grup oylar</h2><p>Birkaç gün önerirsin, herkes uyanlara oy verir. Süre dolunca oylama kendiliğinden kapanır, en çok oy alan gün kesinleşir.</p></div>
+<ol class="uctepsi" id="uct"></ol></section>
+<section class="adres"><div class="w"><div><h2>Açık adresi yalnızca gelenler görür</h2><p>Sokak ve kapı numarası “Geliyorum” diyene açılır.</p></div>
+<div class="kim"><svg id="k0" viewBox="-54 -164 122 200" aria-hidden="true"></svg><div><b>Linki açan</b><span>Kadıköy</span></div></div>
+<div class="kim"><svg id="k1" viewBox="-54 -164 122 200" aria-hidden="true"></svg><div><b>“Geliyorum” diyen</b><span>Kadıköy, sokak ve kapı numarası</span></div></div></div></section>
+<section class="w yedek" style="overflow:visible"><svg id="yed" class="ac" viewBox="-464 -262 1250 520" aria-label="14 bardağın hepsi dolu; iki bardak yanda sırada bekliyor"></svg><div class="met"><h2>Yer kalmadıysa yedek listeye girersin</h2><p id="yy" aria-live="polite">Biri vazgeçince sıradaki yedek kendiliğinden “geliyor” olur ve haber alır. Dolu bir bardağa dokun, gör.</p></div></section>
+</main>
+<div class="son"><div class="w kur"><h2>İlk planını kur, linkini gruba at.</h2><a class="t go" href="#"><span>Etkinlik oluştur</span></a></div>
+<footer class="w"><span class="logo">{{logo}}</span><nav><a href="#">Gizlilik</a><a href="#">Koşullar</a></nav></footer></div>
+=====
+const ROW=[[5,-160],[4,0],[5,160]],TEPSI=()=>tray(412,272,{p:3.7}),B=$('#buyuk');
+B.innerHTML=TEPSI()+cups(ROW,[1,1,1,1,1,1,1,1,1,1,0,0,0,1]);
+const bos=[11,10,12].map(k=>$(`[data-k="${k}"]`,B)),alinan=new Set;let cevap=null,benim=null,belki=2;
+function say(){swap($('#yer'),3-alinan.size);swap($('#gel'),11+alinan.size);swap($('#bel'),belki)}
+function al(g,dolsun){if(dolsun)alinan.add(g);else alinan.delete(g);g.setAttribute('aria-label',dolsun?'Dolu yer':'Boş yer');fill($('.cup',g),dolsun?1:0,dolsun);setTimeout(say,calm||!dolsun?0:480)}
+$$('.in',B).forEach(g=>{if(!bos.includes(g))return g.addEventListener('click',()=>nudge($('.cup',g)));
+ g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label','Boş yer');
+ const go=()=>g===benim?nudge($('.cup',g)):al(g,!alinan.has(g));
+ g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const c=e.submitter?.dataset.c||'geliyorum',ad=fold($('#ad').value),d=$('#dur');
+ if(!ad){swap(d,'Önce adını yaz.');$('#ad').focus();return}
+ if(c!==cevap){if(cevap=='belki')belki--;if(c=='belki')belki++;if(benim){al(benim,false);benim=null}
+  if(c=='geliyorum'){benim=bos.find(g=>!alinan.has(g))||null;if(benim)al(benim,true)}else say();cevap=c}
+ swap(d,c=='geliyorum'?(benim?`${ad}, geliyorsun. Yerin ayrıldı.`:`${ad}, yer kalmadı. Yedek listedesin.`):c=='belki'?`${ad}, belki dedin.`:`${ad}, gelemiyorsun.`)});
+order=0;$('#uct').innerHTML=[['15 Ocak','Cuma',4],['16 Ocak','Cumartesi',7],['17 Ocak','Pazar',2]].map(([a,b,n])=>{const w=n*56+18,W=2*w+16;return`<li><svg width="${Math.round(W*.735)}" class="ac" viewBox="${-w-8} -178 ${W} 250" aria-hidden="true">${tray(w,72,{k:.9,wst:0,p:2.8})}${cups([[n,0]],Array(n).fill(1),{gap:112})}</svg><div class="m"><span><b>${a}</b>${b}</span><strong>${n} oy</strong></div></li>`}).join('');
+$$('#uct .cup').forEach(c=>c.addEventListener('click',()=>nudge(c)));
+$('#k0').innerHTML=glass(0);$('#k1').innerHTML=glass(1);
+// Yedek: dolu bardağa dokununca o kişi vazgeçer, sıradaki bardak tepsiye geçer.
+const Y=$('#yed');Y.innerHTML=TEPSI()+cups(ROW,Array(14).fill(1))+[0,1].map(i=>`<g transform="translate(${505+i*150} 118)"><g class="bek">${glass(0)}</g></g>`).join('');
+let bek=$$('.bek',Y),kac=0;$$('.in .cup',Y).forEach(c=>c.addEventListener('click',()=>{if(+c.dataset.l<1||c.dataset.mesgul)return;
+ if(kac>=2)return nudge(c);const b=bek[kac++],h=calm?0:520;c.dataset.mesgul=1;fill(c,0,false);
+ setTimeout(()=>{b.style.opacity=0;b.style.transform='translateX(-70px)';if(kac==1)bek[1].style.transform='translateX(-150px)';fill(c,1);delete c.dataset.mesgul;swap($('#yy'),kac==1?'Biri vazgeçti. Sıradaki yedek şimdi geliyor, ikinci yedek ilk sıraya geçti.':'İkinci yedek de geldi. Bekleyen kalmadı.')},h)}));

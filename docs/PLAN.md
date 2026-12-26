@@ -2,11 +2,11 @@
 
 Durum: 26 Aralık 2026'da onaylandı. Faz 1-5'in kodu ve yeni "koparmalı ilan" tasarımı web ile mobilde yazıldı, yerelde tarayıcıda denendi.
 
-**Kalan denemeler:** Misafirin e-postasını kaydetmesi ve postadaki bağlantıdan e-postaları kapatması ekrandan baştan sona doğrulanmadı. Gerçek telefon, anlık bildirim ve ekran okuyucu denenmedi.
+**Kalan denemeler:** Gerçek telefon, anlık bildirim ve ekran okuyucu denenmedi.
 
 **Dışarıdan gerekenler:** Google ve Apple girişi, bot koruması (şimdilik yalnızca istek sınırı var), e-posta sağlayıcısı, alan adı, EAS projesi ve mağaza hesapları. `apps/web/content/legal.ts` içindeki Gizlilik ve Koşullar metinleri taslaktır; köşeli parantezli boşlukları doldurulmalı ve hukukçu görmeli.
 
-**Tasarım:** Seçilen yön `tasarim/rounds/D01-koparmali-ilan`; kurallar `tasarim/BRIEF.md` içinde. Ortak renk, çizim ve hareket değerleri `packages/tokens` paketinden gelir. Arayüz, anti-slop ve hareket kurallarına uyularak yazılır.
+**Tasarım:** Uygulamada `tasarim/rounds/D01-koparmali-ilan` var. Daha sıcak ve yumuşak hatlı üç yeni seçenek (D05, D06, D07) hazır, seçim bekliyor; seçme, düzenleme ve uygulamaya geçirme adımları [tasarim/CLAUDE.md](../tasarim/CLAUDE.md) içinde. Kurallar `tasarim/BRIEF.md` ve `tasarim/BRIEF-2.md` içinde. Ortak renk, çizim ve hareket değerleri `packages/tokens` paketinden gelir. Arayüz, anti-slop ve hareket kurallarına uyularak yazılır.
 
 ## 1. Ürün
 

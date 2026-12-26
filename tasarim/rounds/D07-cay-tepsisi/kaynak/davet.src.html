@@ -1,0 +1,52 @@
+body{max-width:390px;margin:0 auto;position:relative;overflow-x:hidden}
+header{padding:16px 24px 0}.logo{font-size:20px}
+h1{font-size:42px;margin-top:20px}.ne{font-size:23px;font-weight:700;line-height:1.3;margin-top:8px}.kim{color:var(--sonuk);margin-top:6px}
+#son{outline:none}.masa{position:relative;margin-top:46px;background:var(--masa);padding:0 24px 40px}.masa>.arc{position:absolute;left:0;top:-28px;width:100%;height:60px;fill:var(--masa)}
+.tepsi{position:relative;display:block;width:390px;margin:-16px -24px 0}
+.kac{margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:14px}.kac h2{font-size:32px;white-space:nowrap}.kac p{line-height:1.3;color:var(--metin)}
+form{margin-top:14px}.t.in1{display:flex;height:54px;font-size:18px}.cev{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:4px;margin-top:8px}.cev .t{height:58px;font-size:18px}.cev .go{font-size:21px}
+.uye{margin-top:9px;color:var(--sonuk)}
+.uye.hata{color:#8E1230;font-weight:700}
+.sonuc{display:flex;gap:16px;align-items:center;margin-top:14px;min-height:155px}.sonuc svg{width:74px;flex:none}.sonuc h3{font-size:25px}.sonuc p{margin-top:4px;line-height:1.35}.sonuc button{height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+.alt{padding:34px 24px 28px}.alt .not{font-size:19px;line-height:1.5}.adr{margin-top:28px}.adr h3{font-size:21px}.adr p{margin-top:3px}
+.tak{display:inline-flex;align-items:center;gap:11px;height:48px;margin-top:22px;font-size:19px;font-weight:700;color:var(--eylem);text-decoration:none}.sik{display:block;width:max-content;height:44px;line-height:44px;margin-top:14px;font-size:15px;color:var(--sonuk);text-underline-offset:4px}
+=====
+<header>
+<span class="logo">{{logo}}</span>
+<h1>Halı saha maçı</h1>
+<p class="ne">9 Ocak Cumartesi, 20:00<br>Kadıköy</p>
+<p class="kim">Mert Can Yıldırımoğlu düzenliyor</p>
+</header>
+<main>
+<section class="masa">
+<svg class="arc" viewBox="0 0 390 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 28Q195 -28 410 28V60H-20Z"/></svg>
+<svg class="tepsi" id="tepsi" viewBox="-430 -262 860 442" role="img" aria-label="14 bardaklık tepsi: 11 bardak dolu, 3 bardak boş"></svg>
+<div class="kac" aria-live="polite"><h2><span id="yer">3</span> yer kaldı</h2><p>14 kişilik, <span id="gel">11</span> kişi geliyor,<br><span id="bel">2</span> kişi belki dedi.</p></div>
+<form id="f" novalidate>
+<label class="t in1"><span class="sr">Adın</span><input id="ad" name="ad" placeholder="Adın" autocomplete="given-name" maxlength="40" aria-describedby="uye"></label>
+<div class="cev"><button class="t go" data-c="geliyorum"><span>Geliyorum</span></button><button class="t" data-c="belki"><span>Belki</span></button><button class="t" data-c="gelemem"><span>Gelemem</span></button></div>
+<p class="uye" id="uye">Üye olman gerekmez.</p>
+</form>
+<div class="sonuc" id="son" tabindex="-1" hidden><svg viewBox="-62 -168 140 212" aria-hidden="true"></svg><div><h3></h3><p></p><button class="press" type="button">Cevabını değiştir</button></div></div>
+</section>
+<section class="alt">
+<p class="not">Bu sefer erken gelin, ısınmadan girince Efe’nin dizi gidiyor. Krampon yoksa halı saha ayakkabısı da olur.</p>
+<div class="adr"><h3>Açık adres</h3><p id="adr">“Geliyorum” diyenlere görünür.</p></div>
+<a class="tak press" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 1.500a1.500 1.500 0 0 1 1.500 1.500v1h7V3a1.500 1.500 0 0 1 3 0v1H22c0 5-2 5.500-2 9s2 3.500 2 6-1.500 3.500-3.500 3.500h-13C3.500 22.500 2 21.500 2 19s2-2.500 2-6-2-4-2-9h3.500V3A1.500 1.500 0 0 1 7 1.500ZM10.700 9.500v3.200H7.500v2.600h3.200v3.200h2.600v-3.200h3.200v-2.600h-3.200V9.500Z"/></svg>Takvime ekle</a>
+<a class="sik" href="#">Etkinliği şikâyet et</a>
+</section>
+</main>
+=====
+const T=$('#tepsi'),ROW=[[5,-160],[4,0],[5,160]],LV=[1,1,1,1,1,1,1,1,1,1,0,0,0,1];
+T.innerHTML=tray(412,272,{p:3.7})+cups(ROW,LV);
+let mine=null,yer=3,gel=11,bel=2;const cup=k=>$(`[data-k="${k}"] .cup`,T);
+$$('.cup',T).forEach(c=>c.addEventListener('click',()=>nudge(c)));
+function show(){swap($('#yer'),yer);swap($('#gel'),gel);swap($('#bel'),bel);T.setAttribute('aria-label',`14 bardaklık tepsi: ${gel} bardak dolu, ${yer} bardak boş`)}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const c=e.submitter?.dataset.c||'geliyorum',ad=fold($('#ad').value),u=$('#uye');
+ if(!ad){u.textContent='Önce adını yaz.';u.classList.add('hata');$('#ad').focus();return}
+ u.textContent='Üye olman gerekmez.';u.classList.remove('hata');mine=c;const b=$('#son');
+ const S1={geliyorum:[1,`${ad}, geliyorsun`,'Yerin ayrıldı.'],belki:[.5,`${ad}, belki dedin`,'Kesinleşince cevabını değiştir.'],gelemem:[0,`${ad}, gelemiyorsun`,'Fikrin değişirse cevabını değiştir.']}[c];
+ $('svg',b).innerHTML=`<g class="in" style="--i:0">${glass(S1[0])}</g>`;$('h3',b).textContent=S1[1];$('p',b).textContent=S1[2];$('#f').hidden=true;b.hidden=false;b.focus({preventScroll:true});
+ if(c=='geliyorum'){fill(cup(11));yer--;gel++;$('#adr').textContent='Artık görebilirsin, burada yazar.'}if(c=='belki')bel++;setTimeout(show,calm?0:480)});
+$('#son button').addEventListener('click',()=>{if(mine=='geliyorum'){fill(cup(11),0,false);yer++;gel--;$('#adr').textContent='“Geliyorum” diyenlere görünür.'}if(mine=='belki')bel--;mine=null;$('#son').hidden=true;$('#f').hidden=false;$$('.t').forEach(shape);show();$('#ad').focus()});
