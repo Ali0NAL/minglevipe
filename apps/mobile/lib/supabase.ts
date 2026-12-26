@@ -8,8 +8,16 @@ const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 if (!url || !key)
   throw new Error('Supabase ayarları eksik: apps/mobile/.env.example dosyasına bak');
 
+export const supabaseUrl = url;
+export const supabaseKey = key;
+
 export const supabase = createClient<Database>(url, key, {
-  auth: { storage: AsyncStorage, detectSessionInUrl: false },
+  auth: {
+    storage: AsyncStorage,
+    flowType: 'pkce',
+    // Tarayıcıda Google'dan dönen kod adrestedir; telefonda social-login.ts okur.
+    detectSessionInUrl: Platform.OS === 'web',
+  },
 });
 
 // Telefonda uygulama arka plandayken oturum yenilemeyi durdur.

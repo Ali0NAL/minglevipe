@@ -1,5 +1,6 @@
-import { fontSize, space, type IconName } from '@minglevipe/tokens';
+import { brandIcons, fontSize, space, type IconName } from '@minglevipe/tokens';
 import { TextInput, View, type TextInputProps } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { haptic } from '@/lib/haptics';
 import { Icon } from './icon';
 import { Paper } from './paper';
@@ -57,6 +58,49 @@ export function Button(props: {
         maxFontSizeMultiplier={1.4}
         style={{ textAlign: 'center', flexShrink: 1 }}
       >
+        {props.label}
+      </Display>
+    </Press>
+  );
+}
+
+/** Google gibi bir hesapla giriş; işaret ve beyaz zemin marka kurallarına göredir. */
+export function ProviderButton(props: {
+  provider: keyof typeof brandIcons;
+  label: string;
+  disabled?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Press
+      accessibilityRole="button"
+      accessibilityLabel={props.label}
+      accessibilityState={{ disabled: props.disabled }}
+      disabled={props.disabled}
+      onPress={() => {
+        haptic.press();
+        props.onPress();
+      }}
+      style={{
+        minHeight: 60,
+        paddingBottom: 4,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 12,
+        opacity: props.disabled ? 0.65 : 1,
+      }}
+    >
+      <Paper color="#FFFFFF" cut="right" />
+      {/* Kutu, işaretin web önizlemesinde kâğıdın altında kalmasını önler. */}
+      <View>
+        <Svg width={24} height={24} viewBox="0 0 24 24">
+          {brandIcons[props.provider].map(({ d, color }) => (
+            <Path key={d} d={d} fill={color} fillRule="evenodd" />
+          ))}
+        </Svg>
+      </View>
+      <Display size={28} color="#1F1F1F" maxFontSizeMultiplier={1.4}>
         {props.label}
       </Display>
     </Press>

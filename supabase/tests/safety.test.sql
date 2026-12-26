@@ -1,7 +1,7 @@
 begin;
 alter default privileges grant execute on functions to public; -- yalnızca aşağıdaki pg_temp yardımcıları için
 create extension if not exists pgtap with schema extensions;
-select plan(45);
+select plan(48);
 
 insert into auth.users (id, email) select ('00000000-0000-0000-0000-0000000000' || k)::uuid, k || '@test.local'
 from unnest(array['a3', 'b3', 'c3', 'd3']) k;
@@ -84,6 +84,18 @@ select is(public.guest_get_invite(pg_temp.v('tok'), pg_temp.v('gt'))->>'guestEma
 reset role;
 select public.stop_emails((select mail_id from public.guests where email = 'd@ornek.com'));
 select is((select count(*) from public.guests where email = 'd@ornek.com'), 0::bigint, 'e-posta listesinden çıkılır');
+insert into public.guests (event_id, name, email, edit_token_hash) select pg_temp.v('ev')::uuid, n, 'b3@test.local', extensions.digest(n, 'sha256') from unnest(array['Aynı 1', 'Aynı 2']) n;
+select public.stop_emails((select mail_id from public.guests where name = 'Aynı 1'));
+select is((select count(*) from public.guests where email = 'b3@test.local'), 0::bigint, 'durdurma aynı adresin bütün misafir kayıtlarını kapsar');
+select results_eq($$select email_updates from public.profiles where id in (pg_temp.id('a3'), pg_temp.id('b3')) order by id$$, 'values (true), (false)', 'aynı adresli üyeye de e-posta gitmez, başkası etkilenmez');
+
+-- Zamanlanmış işlerde oturum yoktur; misafirler yine de haber almalı.
+insert into public.rsvps (event_id, guest_id, status) select event_id, id, 'going' from public.guests where name = 'Aynı 2';
+select set_config('request.jwt.claims', '', true);
+update public.events set reminded_at = null where id = pg_temp.v('ev')::uuid;
+select private.send_reminders();
+select is((select count(*) from public.notifications n join public.guests g on g.id = n.guest_id where g.name = 'Aynı 2' and n.type = 'reminder'), 1::bigint, 'misafire de hatırlatma yazılır');
+delete from public.guests where name in ('Aynı 1', 'Aynı 2');
 
 -- Çıkarma, engelleme, şikâyet
 set local role authenticated;

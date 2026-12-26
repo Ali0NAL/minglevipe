@@ -21,7 +21,8 @@ export const privacy: LegalPage = {
     {
       title: 'Üyelerden topladıklarımız',
       body: [
-        'E-posta adresin, adın, kullanıcı adın ve 18 yaşını doldurduğuna dair beyanın.',
+        'E-posta adresin ya da telefon numaran, adın, kullanıcı adın ve 18 yaşını doldurduğuna dair beyanın.',
+        'Google ya da Apple ile girersen bu hesabın bize ilettiği ad, e-posta adresi ve profil fotoğrafı bağlantısı. Fotoğrafı kullanmayız.',
         'Düzenlediğin etkinlikler, verdiğin cevaplar ve oylar, arkadaşların, sohbet mesajların, engellediğin kişiler ve yaptığın şikâyetler.',
         'Uygulamada bildirime izin verirsen telefonunun bildirim anahtarı.',
       ],
@@ -52,7 +53,7 @@ export const privacy: LegalPage = {
     {
       title: 'Kimlerle paylaşıyoruz',
       body: [
-        'Hizmeti çalıştırmak için kullandığımız altyapı sağlayıcılarıyla: veritabanı ve giriş (Supabase), web sunucusu [sağlayıcı], e-posta gönderimi [sağlayıcı], anlık bildirim (Expo, Apple, Google).',
+        'Hizmeti çalıştırmak için kullandığımız altyapı sağlayıcılarıyla: veritabanı ve giriş (Supabase), web sunucusu [sağlayıcı], e-posta gönderimi [sağlayıcı], SMS gönderimi [sağlayıcı], anlık bildirim (Expo, Apple, Google).',
         '[Sunucu bölgesi ve yurt dışına aktarımın hukuki dayanağı burada açıklanacak.]',
       ],
     },

@@ -12,7 +12,7 @@ export default async function CreateProfilePage({ searchParams }: PageProps<'/pr
   if (session.profile) redirect(next);
   return (
     <Poster title={t('onboarding.title')}>
-      <ProfileForm userId={session.userId} next={next} />
+      <ProfileForm userId={session.userId} next={next} name={session.suggestedName} />
     </Poster>
   );
 }

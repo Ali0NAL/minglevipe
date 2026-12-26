@@ -2,6 +2,7 @@ import { type ProfileInput, type Result } from '@minglevipe/core';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
+export * from './auth';
 export * from './events';
 export * from './friends';
 export * from './social';
@@ -13,23 +14,6 @@ export type Profile = Pick<
 >;
 
 const PROFILE_COLUMNS = 'id, username, display_name, email_updates';
-
-export async function requestEmailCode(client: Client, email: string): Promise<Result<null>> {
-  const { error } = await client.auth.signInWithOtp({ email });
-  if (!error) return { ok: true, data: null };
-  return { ok: false, error: error.status === 429 ? 'error.rateLimit' : 'error.generic' };
-}
-
-export async function verifyEmailCode(
-  client: Client,
-  email: string,
-  token: string,
-): Promise<Result<null>> {
-  const { error } = await client.auth.verifyOtp({ email, token, type: 'email' });
-  if (!error) return { ok: true, data: null };
-  if (error.status === 429) return { ok: false, error: 'error.rateLimit' };
-  return { ok: false, error: error.code === 'otp_expired' ? 'error.codeInvalid' : 'error.generic' };
-}
 
 /** Kullanıcı kayıt adımını bitirmediyse data null olur. */
 export async function getProfile(client: Client, userId: string): Promise<Result<Profile | null>> {

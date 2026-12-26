@@ -30,7 +30,8 @@
           "icon": "./assets/icon-foreground.png",
           "color": "#4553D8"
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

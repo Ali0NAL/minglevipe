@@ -20,6 +20,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "server-only": "0.0.1",
+    "three": "0.188.0",
     "zod": "catalog:"
   },
   "devDependencies": {
@@ -27,6 +28,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "catalog:",
     "@types/react-dom": "^19.0.0",
+    "@types/three": "0.188.0",
     "typescript": "catalog:"
   }
 }

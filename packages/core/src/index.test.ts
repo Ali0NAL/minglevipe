@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { codeSchema, emailSchema, profileSchema, validate } from './index';
+import { codeSchema, emailSchema, phoneSchema, profileSchema, validate } from './index';
 
 const profile = { displayName: ' Elif ', username: 'Elif_K', isAdult: true };
 
@@ -9,6 +9,16 @@ it('e-postayı temizler ve doğrular', () => {
     data: 'elif@example.com',
   });
   expect(validate(emailSchema, 'elif@')).toEqual({ ok: false, error: 'error.email' });
+});
+
+it('telefon numarasını uluslararası biçime çevirir', () => {
+  for (const good of ['0555 000 00 00', '555 000 0000', '+90 (555) 000 00 00', '00905550000000']) {
+    expect(validate(phoneSchema, good)).toEqual({ ok: true, data: '+905550000000' });
+  }
+  expect(validate(phoneSchema, '+44 7700 900123')).toEqual({ ok: true, data: '+447700900123' });
+  for (const bad of ['', '555', 'telefon', '0212 000 00 00']) {
+    expect(validate(phoneSchema, bad)).toEqual({ ok: false, error: 'error.phone' });
+  }
 });
 
 it('yalnızca 6 haneli kodu kabul eder', () => {

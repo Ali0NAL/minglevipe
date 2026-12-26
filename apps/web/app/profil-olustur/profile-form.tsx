@@ -8,8 +8,9 @@ import { ErrorText } from '@/components/dialog';
 import { Mark } from '@/components/mark';
 import { browserClient } from '@/lib/supabase-browser';
 
-export function ProfileForm({ userId, next }: { userId: string; next: string }) {
-  const [displayName, setDisplayName] = useState('');
+export function ProfileForm(props: { userId: string; next: string; name: string }) {
+  const { userId, next } = props;
+  const [displayName, setDisplayName] = useState(props.name);
   const [username, setUsername] = useState('');
   const [isAdult, setIsAdult] = useState(false);
   const [busy, setBusy] = useState(false);

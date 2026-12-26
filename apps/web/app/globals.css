@@ -357,6 +357,33 @@ small {
   height: 48px;
 }
 
+.providers {
+  display: grid;
+  gap: 10px;
+}
+/* Beyaz zemin ve siyah yazı, sağlayıcıların marka kuralıdır; temaya göre değişmez. */
+.button.provider {
+  gap: 14px;
+  background: #fff;
+  color: #1f1f1f;
+}
+.or {
+  font-size: 28px;
+}
+@media (hover: hover) {
+  .button {
+    transition:
+      scale var(--spring-snappy-ms) var(--spring-snappy),
+      rotate var(--spring-snappy-ms) var(--spring-snappy),
+      translate var(--spring-snappy-ms) var(--spring-snappy);
+  }
+  /* Kâğıt parçası, tutulmuş gibi hafifçe kalkar. */
+  .button:not(:disabled):hover {
+    translate: 0 -2px;
+    rotate: -0.6deg;
+  }
+}
+
 /* Alanlar */
 
 form {
@@ -786,6 +813,16 @@ dialog textarea {
   gap: 18px;
   max-width: 50cqw;
 }
+.landing-places[data-live] .strip {
+  visibility: hidden;
+}
+.paper-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .landing-address {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -794,6 +831,7 @@ dialog textarea {
   padding-block: clamp(48px, 6cqw, 90px);
 }
 .landing-slips {
+  perspective: 1100px;
   display: grid;
   gap: 18px;
 }
@@ -938,8 +976,16 @@ dialog textarea {
   transform-box: fill-box;
   transform-origin: 50% 0;
 }
+.poster .strip {
+  animation: unroll var(--spring-smooth-ms) var(--spring-smooth) backwards;
+  animation-delay: var(--delay);
+}
+.poster .strip.torn,
 .strip.torn {
   animation: tear var(--duration-tear, 620ms) cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+.poster .strip.grown {
+  animation-delay: 0ms;
 }
 .strip.grown {
   animation: unroll var(--spring-smooth-ms) var(--spring-smooth);
@@ -949,6 +995,98 @@ dialog textarea {
   animation-delay: var(--delay);
 }
 
+/* Sayfa açılışı: duvardakiler yukarıdan aşağı sırayla yerine oturur. */
+.sheet h1,
+.wall > *,
+.step {
+  animation: settle var(--spring-smooth-ms) var(--spring-smooth) backwards;
+}
+.wall > :nth-child(2) {
+  animation-delay: 45ms;
+}
+.wall > :nth-child(3) {
+  animation-delay: 90ms;
+}
+.wall > :nth-child(4) {
+  animation-delay: 135ms;
+}
+.wall > :nth-child(n + 5) {
+  animation-delay: 180ms;
+}
+.word {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: word var(--spring-smooth-ms) var(--spring-smooth) backwards;
+  animation-delay: var(--delay);
+}
+.vote-strip {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: vote var(--spring-smooth-ms) var(--spring-smooth) backwards;
+  animation-delay: var(--delay);
+}
+
+/* Tanıtımda bölümler görününce oynar (components/reveal.tsx). */
+[data-reveal='wait'] :is(.slip, .stack, .vote-strip, h2, .landing-text, li, .button) {
+  opacity: 0;
+  animation: none;
+}
+[data-reveal='in'] :is(.stack, h2, .landing-text, li, .button) {
+  animation: settle var(--spring-smooth-ms) var(--spring-smooth) backwards;
+}
+[data-reveal='in'] .stack :is(h2, .landing-text) {
+  animation: none;
+}
+[data-reveal='in'] li:nth-child(2) {
+  animation-delay: 90ms;
+}
+[data-reveal='in'] li:nth-child(3) {
+  animation-delay: 180ms;
+}
+[data-reveal='in'] .landing-text {
+  animation-delay: 90ms;
+}
+/* Koparılan kâğıt duvara derinlikten gelip yapışır. */
+[data-reveal='in'] .slip {
+  animation: land var(--spring-bouncy-ms) var(--spring-bouncy) backwards;
+}
+[data-reveal='in'] .slip.back {
+  animation-delay: 160ms;
+}
+
+::view-transition-group(.sheet) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-fast);
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes word {
+  from {
+    transform: translateY(34%) rotate(5deg);
+    opacity: 0;
+  }
+}
+@keyframes vote {
+  from {
+    transform: translateY(-60%) rotate(9deg);
+    opacity: 0;
+  }
+}
+@keyframes land {
+  from {
+    transform: translate3d(-40px, -70px, 320px) rotateX(-58deg) rotateY(24deg);
+    opacity: 0;
+  }
+}
 @keyframes tear {
   25% {
     transform: translateY(6px) rotate(1.5deg);
@@ -965,7 +1103,7 @@ dialog textarea {
 }
 @keyframes stub {
   from {
-    transform: translateY(-40px) rotate(-6deg);
+    transform: perspective(800px) translate3d(0, -60px, 160px) rotateX(-65deg) rotate(-6deg);
     opacity: 0;
   }
 }
@@ -1011,5 +1149,10 @@ dialog textarea {
   }
   .strip.torn {
     display: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

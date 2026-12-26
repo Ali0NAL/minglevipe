@@ -9,8 +9,8 @@ import {
   type Result,
 } from '@minglevipe/core';
 import { t } from '@minglevipe/i18n';
-import { voteStrips } from '@minglevipe/tokens';
-import { useState } from 'react';
+import { staggerDelay, voteStripPaths } from '@minglevipe/tokens';
+import { useState, type CSSProperties } from 'react';
 import { ConfirmButton } from './dialog';
 import { Mark } from './mark';
 
@@ -101,7 +101,14 @@ export function VoteStrips({ votes }: { votes: number }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <path d={voteStrips(votes, 118, 42)} />
+      {voteStripPaths(votes, 118, 42).map((d, i) => (
+        <path
+          key={i}
+          className="vote-strip"
+          d={d}
+          style={{ '--delay': `${staggerDelay(i)}ms` } as CSSProperties}
+        />
+      ))}
     </svg>
   );
 }

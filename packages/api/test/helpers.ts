@@ -1,12 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { expect } from 'vitest';
-import {
-  createProfile,
-  requestEmailCode,
-  verifyEmailCode,
-  type Client,
-  type Database,
-} from '../src/index';
+import { createProfile, requestCode, verifyCode, type Client, type Database } from '../src/index';
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -28,7 +22,7 @@ async function mailIds(email: string): Promise<string[]> {
 
 export async function signIn(client: Client, email: string): Promise<string> {
   const before = new Set(await mailIds(email));
-  expect(await requestEmailCode(client, email)).toEqual({ ok: true, data: null });
+  expect(await requestCode(client, { email })).toEqual({ ok: true, data: null });
   let id: string | undefined;
   for (let i = 0; i < 40 && !id; i++) {
     id = (await mailIds(email)).find((m) => !before.has(m));
@@ -37,7 +31,7 @@ export async function signIn(client: Client, email: string): Promise<string> {
   if (!id) throw new Error('Kod e-postası gelmedi');
   const mail = (await (await fetch(`${MAIL}/api/v1/message/${id}`)).json()) as { Text: string };
   const code = /\b\d{6}\b/.exec(mail.Text)?.[0] ?? '';
-  expect(await verifyEmailCode(client, email, code)).toEqual({ ok: true, data: null });
+  expect(await verifyCode(client, { email }, code)).toEqual({ ok: true, data: null });
   const { data } = await client.auth.getUser();
   return data.user?.id ?? '';
 }

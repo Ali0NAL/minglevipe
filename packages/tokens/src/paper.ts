@@ -34,7 +34,14 @@ export const tornEdge: string = Array.from({ length: SLOTS }, (_, slot) => {
   return polygon([[left, 0], [left + STRIP_WIDTH, 0], ...jag]);
 }).join('');
 
-export type HangingStrip = { slot: number; x: number; path: string };
+export type HangingStrip = {
+  slot: number;
+  x: number;
+  path: string;
+  /** Alt ucun yana kayması ve sağ alt köşenin kısalığı */
+  lean: number;
+  cut: number;
+};
 
 /** Boş yer sayısı kadar sarkan koçan (en çok 14). Yollar koçanın kendi köşesine göredir. */
 export function hangingStrips(free: number, length: number): HangingStrip[] {
@@ -44,6 +51,8 @@ export function hangingStrips(free: number, length: number): HangingStrip[] {
     return {
       slot,
       x: round(slot * (STRIP_WIDTH + GAP)),
+      lean,
+      cut,
       path: polygon([
         [0, 0],
         [STRIP_WIDTH, 0],
@@ -57,7 +66,11 @@ export function hangingStrips(free: number, length: number): HangingStrip[] {
 const MAX_VOTES = 24;
 
 /** Oylar: her oy, koparılmış bir şerit. Çok oyda şeritler incelir ama birbirine değmez. */
-export function voteStrips(votes: number, width: number, height: number): string {
+export const voteStrips = (votes: number, width: number, height: number): string =>
+  voteStripPaths(votes, width, height).join('');
+
+/** Aynı şeritler tek tek; sırayla hareket ettirmek için */
+export function voteStripPaths(votes: number, width: number, height: number): string[] {
   const count = Math.min(votes, MAX_VOTES);
   const step = Math.min(height * 0.26, width / Math.max(count, 1));
   const strip = step * 0.74;
@@ -68,7 +81,7 @@ export function voteStrips(votes: number, width: number, height: number): string
       height * 0.16 * noise(i * 7 + j),
     ]);
     return polygon([...top, [i * step + strip + lean, height * 0.97], [i * step + lean, height]]);
-  }).join('');
+  });
 }
 
 /** Koparılmış koçanın yırtık sol kenarı; genişliği 0-10 arası. */

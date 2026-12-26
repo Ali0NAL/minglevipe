@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createProfile, getProfile, requestEmailCode, verifyEmailCode } from '../src/index';
+import { createProfile, getProfile, requestCode, verifyCode } from '../src/index';
 import { newClient, signIn } from './helpers';
 
 it('aynı hesap iki ayrı istemciden giriş yapar ve aynı profili görür', async () => {
@@ -32,9 +32,19 @@ it('aynı hesap iki ayrı istemciden giriş yapar ve aynı profili görür', asy
 it('yanlış kodu reddeder', async () => {
   const client = newClient();
   const email = `yanlis-${Date.now().toString(36)}@test.local`;
-  await requestEmailCode(client, email);
-  expect(await verifyEmailCode(client, email, '000000')).toEqual({
+  await requestCode(client, { email });
+  expect(await verifyCode(client, { email }, '000000')).toEqual({
     ok: false,
     error: 'error.codeInvalid',
   });
+});
+
+it('telefon koduyla girilir ve profil açılır', async () => {
+  // supabase/config.toml içindeki deneme numarası; SMS gönderilmez.
+  const client = newClient();
+  const phone = '+905550000000';
+  expect(await requestCode(client, { phone })).toEqual({ ok: true, data: null });
+  expect(await verifyCode(client, { phone }, '123456')).toEqual({ ok: true, data: null });
+  const { data } = await client.auth.getUser();
+  expect((await getProfile(client, data.user?.id ?? '')).ok).toBe(true);
 });

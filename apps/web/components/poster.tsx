@@ -1,7 +1,7 @@
 import { t } from '@minglevipe/i18n';
 import { titleSize } from '@minglevipe/tokens';
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import { ViewTransition, type CSSProperties, type ReactNode } from 'react';
 import { Comb } from './comb';
 import { Icon } from './icon';
 
@@ -11,6 +11,15 @@ export function Logo() {
       <Icon name="plans" size={24} />
       {t('app.name')}
     </Link>
+  );
+}
+
+/** Sayfa değişince mavi kâğıt kaybolmaz: aynı kâğıt yeni yerine ve boyuna geçer. */
+export function SheetTransition({ children }: { children: ReactNode }) {
+  return (
+    <ViewTransition name="sheet" share="sheet" default="none">
+      {children}
+    </ViewTransition>
   );
 }
 
@@ -37,28 +46,30 @@ export function Poster(props: {
   const { nav = 'none' } = props;
   return (
     <div className={props.off ? 'poster sheet-off' : 'poster'}>
-      <header className="sheet-side">
-        <div className="sheet">
-          <div className="topbar">
-            <Logo />
-            {nav !== 'none' && (
-              <nav aria-label={t('nav.main')}>
-                <Link href="/planlarim" aria-current={nav === 'plans' ? 'page' : undefined}>
-                  {t('nav.plans')}
-                </Link>
-                <Link href="/hesap" aria-current={nav === 'account' ? 'page' : undefined}>
-                  {t('nav.account')}
-                </Link>
-              </nav>
-            )}
+      <SheetTransition>
+        <header className="sheet-side">
+          <div className="sheet">
+            <div className="topbar">
+              <Logo />
+              {nav !== 'none' && (
+                <nav aria-label={t('nav.main')}>
+                  <Link href="/planlarim" aria-current={nav === 'plans' ? 'page' : undefined}>
+                    {t('nav.plans')}
+                  </Link>
+                  <Link href="/hesap" aria-current={nav === 'account' ? 'page' : undefined}>
+                    {t('nav.account')}
+                  </Link>
+                </nav>
+              )}
+            </div>
+            <PosterTitle>{props.title}</PosterTitle>
+            {props.sheet}
           </div>
-          <PosterTitle>{props.title}</PosterTitle>
-          {props.sheet}
-        </div>
-        <Comb free={props.free ?? null} text={props.stripText}>
-          {props.edge}
-        </Comb>
-      </header>
+          <Comb free={props.free ?? null} text={props.stripText}>
+            {props.edge}
+          </Comb>
+        </header>
+      </SheetTransition>
       <main className="wall">{props.children}</main>
     </div>
   );

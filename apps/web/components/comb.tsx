@@ -5,10 +5,11 @@ import {
   EDGE_HEIGHT,
   hangingStrips,
   SIDE_STRIPS,
+  staggerDelay,
   STRIP_WIDTH,
   tornEdge,
 } from '@minglevipe/tokens';
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 const LENGTH = 172;
 
@@ -32,7 +33,10 @@ export function Comb(props: { free: number | null; text?: string; children?: Rea
         <path d={tornEdge} />
         {strips.map((strip, i) => (
           <g key={strip.slot} transform={`translate(${strip.x} 0)`}>
-            <g className={i >= free ? 'strip torn' : i >= before ? 'strip grown' : 'strip'}>
+            <g
+              className={i >= free ? 'strip torn' : i >= before ? 'strip grown' : 'strip'}
+              style={{ '--delay': `${staggerDelay(i)}ms` } as CSSProperties}
+            >
               <path d={strip.path} />
               {props.text && (
                 <text transform={`translate(${STRIP_WIDTH / 2 - 6} 18) rotate(90)`}>

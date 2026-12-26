@@ -1,4 +1,4 @@
-import { getProfile, type Profile } from '@minglevipe/api';
+import { getProfile, suggestedName, type Profile } from '@minglevipe/api';
 import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { supabase } from './supabase';
 
@@ -6,7 +6,7 @@ type State =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'signedOut' }
-  | { status: 'noProfile'; userId: string }
+  | { status: 'noProfile'; userId: string; suggestedName: string }
   | { status: 'ready'; profile: Profile };
 
 const SessionContext = createContext<{ state: State; reload: () => void } | null>(null);
@@ -14,6 +14,7 @@ const SessionContext = createContext<{ state: State; reload: () => void } | null
 export function SessionProvider({ children }: { children: ReactNode }) {
   // undefined: oturum henüz okunmadı
   const [userId, setUserId] = useState<string | null | undefined>(undefined);
+  const [name, setName] = useState('');
   const [state, setState] = useState<State>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const reload = useCallback(() => {
@@ -24,6 +25,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setUserId(session?.user.id ?? null);
+      setName(suggestedName(session?.user.user_metadata));
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -35,13 +37,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     void getProfile(supabase, userId).then((result) => {
       if (!current) return;
       if (!result.ok) setState({ status: 'error' });
-      else if (!result.data) setState({ status: 'noProfile', userId });
+      else if (!result.data) setState({ status: 'noProfile', userId, suggestedName: name });
       else setState({ status: 'ready', profile: result.data });
     });
     return () => {
       current = false;
     };
-  }, [userId, attempt]);
+  }, [userId, name, attempt]);
 
   return <SessionContext value={{ state, reload }}>{children}</SessionContext>;
 }

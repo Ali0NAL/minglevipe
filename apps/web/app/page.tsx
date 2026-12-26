@@ -2,14 +2,17 @@ import { t } from '@minglevipe/i18n';
 import {
   EDGE_HEIGHT,
   hangingStrips,
+  staggerDelay,
   STRIP_WIDTH,
   tornEdge,
   tornSide,
-  voteStrips,
+  voteStripPaths,
 } from '@minglevipe/tokens';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
-import { Logo } from '@/components/poster';
+import { Fragment, type CSSProperties } from 'react';
+import { LandingPlaces } from '@/components/landing-places';
+import { Logo, SheetTransition } from '@/components/poster';
+import { RevealOnScroll } from '@/components/reveal';
 import { getSession } from '@/lib/session';
 
 const DAYS = [
@@ -23,43 +26,36 @@ export default async function LandingPage() {
   const signedIn = (await getSession()) !== null;
   return (
     <div className="landing">
-      <header className="landing-top">
-        <div className="inner">
-          <div className="topbar">
-            <Logo />
-            <nav aria-label={t('nav.main')}>
-              <Link href={signedIn ? '/planlarim' : '/giris'}>
-                {t(signedIn ? 'nav.plans' : 'nav.login')}
-              </Link>
-            </nav>
-          </div>
-          <h1>
-            Linki gruba at, <br className="wide-only" />
-            kim geliyor belli olsun.
-          </h1>
-          <div className="landing-cta">
-            <p>Minglevipe, “bir ara buluşalım”ı günü, yeri ve gelenleri belli bir plana çevirir.</p>
-            <CreateLink signedIn={signedIn} onSheet />
-          </div>
-        </div>
-      </header>
-      <main>
-        <section className="landing-places">
-          <LandingComb length={95} className="wide-only" />
-          <LandingComb length={160} className="narrow-only" />
-          <div className="hang-text inner">
-            <div>
-              <h2>
-                11 kişi yerini aldı, <br />3 yer kaldı.
-              </h2>
-              <p className="landing-text">
-                Davet edilen linke dokunur, adını yazar, “Geliyorum” der. Üye olmaz, uygulama
-                indirmez.
+      <SheetTransition>
+        <header className="landing-top">
+          <div className="inner">
+            <div className="topbar">
+              <Logo />
+              <nav aria-label={t('nav.main')}>
+                <Link href={signedIn ? '/planlarim' : '/giris'}>
+                  {t(signedIn ? 'nav.plans' : 'nav.login')}
+                </Link>
+              </nav>
+            </div>
+            <h1>
+              <Words text="Linki gruba at," /> <br className="wide-only" />
+              <Words text="kim geliyor belli olsun." from={3} />
+            </h1>
+            <div className="landing-cta">
+              <p>
+                Minglevipe, “bir ara buluşalım”ı günü, yeri ve gelenleri belli bir plana çevirir.
               </p>
+              <CreateLink signedIn={signedIn} onSheet />
             </div>
           </div>
-        </section>
-        <section className="landing-address inner">
+        </header>
+      </SheetTransition>
+      <main>
+        <LandingPlaces>
+          <LandingComb length={95} className="wide-only" />
+          <LandingComb length={160} className="narrow-only" />
+        </LandingPlaces>
+        <section className="landing-address inner" data-reveal="">
           <div className="landing-slips">
             <Slip>
               <p className="display">Deniz geliyor</p>
@@ -78,7 +74,7 @@ export default async function LandingPage() {
             </p>
           </div>
         </section>
-        <section className="landing-vote">
+        <section className="landing-vote" data-reveal="">
           <div className="inner">
             <div className="stack">
               <h2>Gün belli değilse grup oylar</h2>
@@ -93,7 +89,16 @@ export default async function LandingPage() {
                   <p className="display">{day}</p>
                   <p>{name}</p>
                   <svg viewBox="0 0 225 220" fill="currentColor" aria-hidden="true">
-                    <path d={voteStrips(votes, 225, 118)} transform="scale(1 1.86)" />
+                    <g transform="scale(1 1.86)">
+                      {voteStripPaths(votes, 225, 118).map((d, i) => (
+                        <path
+                          key={d}
+                          className="vote-strip"
+                          d={d}
+                          style={{ '--delay': `${i * 70}ms` } as CSSProperties}
+                        />
+                      ))}
+                    </g>
                   </svg>
                   <p className="display">{votes} oy</p>
                 </li>
@@ -101,7 +106,7 @@ export default async function LandingPage() {
             </ol>
           </div>
         </section>
-        <section className="landing-full">
+        <section className="landing-full" data-reveal="">
           <div className="inner">
             <h2>Yer kalmadıysa yedek listeye girersin</h2>
             <p className="landing-text">
@@ -110,7 +115,7 @@ export default async function LandingPage() {
           </div>
         </section>
         <LandingComb length={0} />
-        <section className="landing-queue inner">
+        <section className="landing-queue inner" data-reveal="">
           <ol>
             <li>
               <span className="display">1</span>
@@ -140,8 +145,21 @@ export default async function LandingPage() {
           </p>
         </footer>
       </div>
+      <RevealOnScroll />
     </div>
   );
+}
+
+/** Başlık kelime kelime yerine oturur. */
+function Words({ text, from = 0 }: { text: string; from?: number }) {
+  return text.split(' ').map((word, i) => (
+    <Fragment key={word}>
+      {i > 0 && ' '}
+      <span className="word" style={{ '--delay': `${staggerDelay(from + i)}ms` } as CSSProperties}>
+        {word}
+      </span>
+    </Fragment>
+  ));
 }
 
 function CreateLink({ signedIn, onSheet }: { signedIn: boolean; onSheet?: boolean }) {
@@ -164,6 +182,7 @@ function LandingComb({ length, className = '' }: { length: number; className?: s
       viewBox={`0 0 390 ${length ? length + 2 : EDGE_HEIGHT}`}
       fill="currentColor"
       aria-hidden="true"
+      data-length={length}
       style={length ? undefined : { height: 'clamp(26px, 5cqw, 72px)' }}
       preserveAspectRatio={length ? undefined : 'none'}
     >

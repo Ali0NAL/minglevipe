@@ -17,6 +17,13 @@ export const emailSchema = z
   .toLowerCase()
   .pipe(z.email(key('error.email')));
 
+/** 0555 000 00 00 gibi yerel yazımı da kabul eder; +905550000000 biçimine çevirir. */
+export const phoneSchema = z
+  .string()
+  .transform((value) => value.replace(/[\s().-]/g, '').replace(/^00/, '+'))
+  .transform((value) => value.replace(/^(?:0|90)?(5\d{9})$/, '+90$1'))
+  .pipe(z.string().regex(/^\+[1-9]\d{7,14}$/, key('error.phone')));
+
 export const codeSchema = z
   .string()
   .trim()

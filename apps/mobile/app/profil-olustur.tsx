@@ -11,7 +11,9 @@ import { supabase } from '@/lib/supabase';
 
 export default function CreateProfileScreen() {
   const { state, reload } = useSession();
-  const [displayName, setDisplayName] = useState('');
+  const [displayName, setDisplayName] = useState(
+    state.status === 'noProfile' ? state.suggestedName : '',
+  );
   const [username, setUsername] = useState('');
   const [isAdult, setIsAdult] = useState(false);
   const [busy, setBusy] = useState(false);
